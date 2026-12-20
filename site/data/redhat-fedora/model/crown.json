@@ -1,0 +1,555 @@
+{
+ "submodel": "hat",
+ "parts": [
+  {
+   "step": 91,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    9,
+    13,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 91,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    13,
+    13,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 91,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    9,
+    13,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 91,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    13,
+    13,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 92,
+   "part": "brick 2x4",
+   "color": "Red",
+   "pos": [
+    11,
+    14,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 92,
+   "part": "brick 2x4",
+   "color": "Red",
+   "pos": [
+    11,
+    14,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 92,
+   "part": "brick 2x4",
+   "color": "Red",
+   "pos": [
+    11,
+    14,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 93,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    15,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 93,
+   "part": "brick 1x1",
+   "color": "Red",
+   "pos": [
+    7,
+    15,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 93,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    15,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 93,
+   "part": "brick 1x1",
+   "color": "Red",
+   "pos": [
+    7,
+    15,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 94,
+   "part": "brick 1x6",
+   "color": "Red",
+   "pos": [
+    6,
+    15,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 94,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    5,
+    15,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 95,
+   "part": "plate 2x2",
+   "color": "Red",
+   "pos": [
+    5,
+    18,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 96,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    11,
+    17,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 97,
+   "part": "plate 2x4",
+   "color": "Blue",
+   "pos": [
+    10,
+    20,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 97,
+   "part": "plate 2x4",
+   "color": "Blue",
+   "pos": [
+    10,
+    21,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 98,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    17,
+    21,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 98,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    17,
+    15,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 99,
+   "part": "brick 1x4",
+   "color": "Red",
+   "pos": [
+    16,
+    17,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 99,
+   "part": "brick 1x4",
+   "color": "Red",
+   "pos": [
+    16,
+    20,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 100,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    15,
+    17,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 100,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    15,
+    17,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 101,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    13,
+    16,
+    -1
+   ],
+   "rot": 90
+  },
+  {
+   "step": 101,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    13,
+    16,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "step": 102,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    11,
+    17,
+    -2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 102,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    11,
+    17,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 103,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    9,
+    16,
+    -1
+   ],
+   "rot": 90
+  },
+  {
+   "step": 103,
+   "part": "brick 1x2x2",
+   "color": "Red",
+   "pos": [
+    9,
+    16,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "step": 104,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    18,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 104,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    18,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 105,
+   "part": "brick 1x6",
+   "color": "Red",
+   "pos": [
+    7,
+    18,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 106,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    6,
+    18,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 106,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    6,
+    18,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 106,
+   "part": "brick 1x2",
+   "color": "Red",
+   "pos": [
+    6,
+    19,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 107,
+   "part": "plate 2x2",
+   "color": "Yellow",
+   "pos": [
+    11,
+    22,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 108,
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    8,
+    21,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 108,
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    7,
+    21,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 109,
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    8,
+    22,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 109,
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    13,
+    22,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 110,
+   "part": "plate 4x8",
+   "color": "Red",
+   "pos": [
+    10,
+    23,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 111,
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    14,
+    23,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 111,
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    15,
+    23,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 112,
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    11,
+    24,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "step": 112,
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    12,
+    24,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 112,
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    11,
+    24,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 113,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    9,
+    23,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 113,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    23,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 113,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    23,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 113,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    9,
+    23,
+    4
+   ],
+   "rot": 0
+  }
+ ]
+}

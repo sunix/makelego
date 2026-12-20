@@ -33,7 +33,7 @@ const COLORS = {
 const TYPES = {
   'Brick': 'Brique', 'Plate': 'Plaque', 'Tile': 'Plaque lisse', 'Round Brick': 'Brique ronde',
   'Round Plate': 'Plaque ronde', 'Round Plate with hole': 'Plaque ronde trouée', 'Round Tile': 'Plaque ronde lisse',
-  'Corner Brick': "Brique d'angle", 'Corner Plate': "Plaque d'angle", 'Slope': 'Pente', 'Inverted Slope': 'Pente inversée',
+  'Corner Brick': "Brique d'angle", 'Corner Plate': "Plaque d'angle", 'Slope': 'Pente', 'Inverted Slope': 'Pente inversée', 'Stepped Plate': 'Plaque 1x2 en escalier',
   'Wedge Plate': 'Plaque biseautée', 'Jumper Plate': 'Plaque jumper', 'Technic Brick': 'Brique Technic',
   'Axle': 'Axe', 'Bar': 'Barre', 'Other': 'Autre',
 };
@@ -171,7 +171,11 @@ async function viewLibrary() {
       const n = Object.values(it.steps || {}).flat().reduce((a, p) => a + p.qty, 0);
       meta = `${pages} pages${n ? ` · ${n} pièces` : ''}`;
     }
-    const pct = pages ? Math.round(((progress[it.id] ?? 0) / Math.max(1, pages - 1)) * 100) : 0;
+    let pct = pages ? Math.round(((progress[it.id] ?? 0) / Math.max(1, pages - 1)) * 100) : 0;
+    if (it.builtin) {
+      const s = await loadSet(it.id).catch(() => null);
+      if (s?.model) { const st = stepNumbers(s); const cur = store.get('progress3d', {})[it.id]; pct = cur ? Math.round((st.indexOf(cur) / Math.max(1, st.length - 1)) * 100) : 0; }
+    }
     return `<a class="card" href="#/set/${encodeURIComponent(it.id)}">
       <div class="cover" style="background-image:url('${esc(cover)}')">${it.builtin ? '' : '<span class="badge">Importé</span>'}</div>
       <div class="body"><div class="title">${esc(it.title)}</div><div class="meta">${meta}</div>
@@ -196,6 +200,7 @@ async function viewSet(id, pageArg) {
 
   app.innerHTML = `
     <div class="toolbar">
+      ${set.model ? `<a class="btn primary" href="#/set/${encodeURIComponent(id)}">🧊 Instructions 3D</a>` : ''}
       <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 Liste des pièces</a>
       <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ Éditer les pièces</a>
       <span class="spacer"></span>
@@ -286,6 +291,95 @@ function renderSide(set, p) {
     return `<div class="stepblock"><h3><span class="stepnum">${n}</span>${parts.length ? `${parts.reduce((a, x) => a + x.qty, 0)} pièce(s)` : '<span class="muted">aucune nouvelle pièce</span>'}</h3>
       ${parts.map((x) => partRow(x)).join('')}</div>`;
   }).join('');
+}
+
+/* ---------- Vue : instructions 3D ---------- */
+let viewer3d = null;
+function stepNumbers(set) { return Object.keys(set.steps).map(Number).sort((a, b) => a - b); }
+
+async function view3D(id, stepArg) {
+  const set = await loadSet(id);
+  if (!set) { app.innerHTML = '<div class="empty">Notice introuvable.</div>'; return; }
+  crumbs(`<a href="#/">Bibliothèque</a> › <b>${esc(set.title)}</b>`);
+  app.innerHTML = '<div class="empty">Chargement du modèle 3D…</div>';
+  const V = await import('./js/viewer3d.js');
+  const model = await V.L.loadModel(set.model);
+  if (!document.body.contains(app)) return;
+  const steps = stepNumbers(set);
+  const prog = store.get('progress3d', {});
+  let idx = Math.max(0, steps.indexOf(stepArg != null ? +stepArg : (prog[id] ?? steps[0])));
+
+  app.innerHTML = `
+    <div class="toolbar">
+      <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 Liste des pièces</a>
+      ${set.pages?.length ? `<a class="btn ghost" href="#/set/${encodeURIComponent(id)}/scan">📄 Livret d'origine</a>` : ''}
+      <span class="spacer"></span>
+      <label class="inline">Aller à l'étape <input type="number" id="gotoStep" min="1" max="${steps.at(-1)}" placeholder="n°"></label>
+    </div>
+    <div class="viewer">
+      <div class="stage stage3d" id="stage">
+        <div class="canvwrap"><canvas id="c3d" aria-label="Vue 3D de l'étape"></canvas></div>
+        <div class="callout" id="callout"></div>
+        <div class="stagetools">
+          <button class="btn small" id="resetView" title="Recentrer la vue">⟲ Vue</button>
+        </div>
+        <button class="navbtn prev" id="prev" aria-label="Étape précédente">‹</button>
+        <button class="navbtn next" id="next" aria-label="Étape suivante">›</button>
+        <div class="hint3d">Glisser pour tourner · molette / pincer pour zoomer</div>
+        <div class="footer">
+          <input type="range" id="slider" min="0" max="${steps.length - 1}" aria-label="Étape">
+          <span class="pageno" id="pageno"></span>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="head"><h2 id="sideTitle"></h2><div class="muted" id="sideSub"></div></div>
+        <div class="content" id="sideContent"></div>
+      </aside>
+    </div>`;
+
+  viewer3d?.destroy();
+  viewer3d = V.mountViewer($('#c3d'), model);
+  const total = countPieces(set);
+
+  const show = (i, animate = false) => {
+    idx = Math.min(Math.max(0, i), steps.length - 1);
+    const n = steps[idx];
+    viewer3d.show(n, { animate, keepCamera: animate });
+    const parts = set.steps[n] ?? [];
+    $('#callout').innerHTML = `<div class="stepbig">${n}</div>${parts.length ? `<div class="callbox">${parts.map((p) => {
+      const mp = model.parts.find((m) => m.step === n && V.L.partInfo(m.part).type === p.type && V.L.partInfo(m.part).size === p.size && m.color === p.color);
+      const img = mp ? `<img src="${V.partThumb(mp.part, mp.color)}" alt="">` : swatch(p);
+      return `<figure title="${esc(partLabel(p))} · ${esc(colorName(p.color))}">${img}<figcaption>${p.qty}x</figcaption></figure>`;
+    }).join('')}</div>` : ''}`;
+    $('#slider').value = idx;
+    $('#pageno').textContent = `Étape ${n} / ${steps.at(-1)}`;
+    $('#prev').disabled = idx === 0; $('#next').disabled = idx === steps.length - 1;
+    $('#sideTitle').textContent = `Étape ${n}`;
+    const used = totals(set, n).reduce((a, x) => a + x.qty, 0);
+    $('#sideSub').textContent = `${used} / ${total} pièces posées`;
+    const note = model.notes?.[n];
+    $('#sideContent').innerHTML = (note ? `<p class="note">${esc(note)}</p>` : '') + (parts.length
+      ? `<div class="stepblock">${parts.map((x) => partRow(x)).join('')}</div>`
+      : note || n === steps.at(-1) ? '' : '<div class="empty">Pas de nouvelle pièce : retournez ou assemblez le modèle comme montré.</div>')
+      + (n === steps.at(-1) ? '<div class="empty">🎉 Modèle terminé !</div>' : '');
+    const pr = store.get('progress3d', {}); pr[id] = n; store.set('progress3d', pr);
+    history.replaceState(null, '', `#/set/${encodeURIComponent(id)}/s/${n}`);
+  };
+  $('#prev').onclick = () => show(idx - 1);
+  $('#next').onclick = () => show(idx + 1, true);
+  $('#slider').oninput = (e) => show(+e.target.value);
+  $('#resetView').onclick = () => viewer3d.resetView();
+  $('#gotoStep').onchange = (e) => {
+    const i = steps.indexOf(+e.target.value);
+    if (i >= 0) show(i); else toast(`Étape ${e.target.value} introuvable`);
+    e.target.value = '';
+  };
+  keyHandler = (e) => {
+    if (e.target.matches('input,select,textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(idx + 1, true); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+  };
+  show(idx);
 }
 
 async function makeOffline(set) {
@@ -647,14 +741,18 @@ let keyHandler = null;
 document.addEventListener('keydown', (e) => keyHandler?.(e));
 async function route() {
   keyHandler = null;
+  viewer3d?.destroy(); viewer3d = null;
   const h = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   try {
     if (h[0] === 'set' && h[1]) {
       if (h[2] === 'parts') return await viewParts(h[1]);
       if (h[2] === 'edit') return await viewEdit(h[1]);
       if (h[2] === 'p') return await viewSet(h[1], h[3]);
+      if (h[2] === 'scan') return await viewSet(h[1]);
+      const set = await loadSet(h[1]);
+      if (set?.model) return await view3D(h[1], h[2] === 's' || h[2] === 'step' ? h[3] : undefined);
       if (h[2] === 'step') {
-        const set = await loadSet(h[1]); const i = set?.pages.findIndex((p) => p.steps?.includes(+h[3]));
+        const i = set?.pages.findIndex((p) => p.steps?.includes(+h[3]));
         return await viewSet(h[1], i >= 0 ? i : undefined);
       }
       return await viewSet(h[1]);

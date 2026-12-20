@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>render</title>
+<style>html,body{margin:0;background:#fff}canvas{display:block}#info{position:fixed;left:8px;top:6px;font:600 28px system-ui}</style></head>
+<body><canvas id="c"></canvas><div id="info"></div>
+<script type="module">
+// Outil de vérification : render.html?model=../data/redhat-fedora/model/&step=12&az=35&el=32&size=800&hl=1
+import * as L from '../js/lego3d.js';
+const q = new URLSearchParams(location.search);
+const base = q.get('model') || '../data/redhat-fedora/model/';
+const size = +(q.get('size') || 800);
+const c = document.getElementById('c');
+c.width = c.height = size; c.style.width = c.style.height = size + 'px';
+const ctx = L.createRenderer(c, { preserve: true });
+ctx.renderer.setPixelRatio(1);
+L.resize(ctx, size, size);
+ctx.renderer.setClearColor('#ffffff', 1);
+const model = await L.loadModel(base);
+window.renderStep = (step, az, el) => {
+  const g = L.stepGroup(model, step, { highlight: q.get('hl') !== '0' });
+  L.setContent(ctx, g);
+  const v = L.viewFor(model, step);
+  if (az != null) v.az = az; if (el != null) v.el = el;
+  L.frame(ctx, g, v);
+  ctx.renderer.render(ctx.scene, ctx.camera);
+  document.getElementById('info').textContent = step;
+  return { parts: g.children.reduce((a, s) => a + s.children.length, 0), view: v };
+};
+window.modelSteps = L.stepList(model);
+window.ready = true;
+if (q.get('step')) window.renderStep(+q.get('step'), q.get('az') != null ? +q.get('az') : null, q.get('el') != null ? +q.get('el') : null);
+</script></body></html>

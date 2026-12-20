@@ -1,0 +1,80 @@
+{
+ "title": "Red Hat Fedora",
+ "files": [
+  "stand.json",
+  "brimA.json",
+  "brimB.json",
+  "hub1.json",
+  "hub.json",
+  "crown.json",
+  "final.json"
+ ],
+ "submodels": {
+  "stand": {
+   "label": "Socle",
+   "view": {
+    "az": -40,
+    "el": 33
+   }
+  },
+  "hat": {
+   "label": "Chapeau",
+   "view": {
+    "az": -45,
+    "el": 50
+   }
+  }
+ },
+ "views": {
+  "default": {
+   "az": -40,
+   "el": 33
+  },
+  "114": {
+   "az": -30,
+   "el": -8
+  }
+ },
+ "assembly": {
+  "step": 114,
+  "view": {
+   "az": -25,
+   "el": 18
+  },
+  "offsets": {
+   "114": {
+    "hat": [
+     0,
+     14,
+     0
+    ]
+   }
+  },
+  "place": {
+   "stand": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   "hat": {
+    "pos": [
+     -7,
+     17,
+     0
+    ],
+    "rot": 0
+   }
+  }
+ },
+ "notes": {
+  "23": "La première moitié du bord est terminée. Mettez-la de côté.",
+  "53": "Assemblez les deux moitiés du bord : emboîtez-les comme montré pour former l'anneau.",
+  "114": "Retournez le socle sous le chapeau : enfilez l'axe dans la brique ronde située sous le chapeau.",
+  "116": "Collez les autocollants : 1 (logo) sur la face avant du socle, 2 sur le côté gauche.",
+  "113": "Le chapeau est terminé.",
+  "115": "Le Red Hat Fedora est assemblé."
+ }
+}

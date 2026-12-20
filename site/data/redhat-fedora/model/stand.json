@@ -1,0 +1,49 @@
+{
+  "submodel": "stand",
+  "parts": [
+    { "step": 1, "part": "plate 6x6", "color": "Black", "pos": [0, 0, 0], "rot": 0 },
+    { "step": 1, "part": "plate 6x6", "color": "Black", "pos": [6, 0, 0], "rot": 0 },
+    { "step": 1, "part": "brick 1x8", "color": "Black", "pos": [2, 1, 0], "rot": 90 },
+    { "step": 1, "part": "brick 1x8", "color": "Black", "pos": [2, 1, 5], "rot": 90 },
+
+    { "step": 2, "part": "corner_brick 2x2", "color": "Black", "pos": [0, 1, 0], "rot": 0 },
+    { "step": 2, "part": "corner_brick 2x2", "color": "Black", "pos": [10, 1, 0], "rot": 90 },
+    { "step": 2, "part": "corner_brick 2x2", "color": "Black", "pos": [10, 1, 4], "rot": 180 },
+    { "step": 2, "part": "corner_brick 2x2", "color": "Black", "pos": [0, 1, 4], "rot": 270 },
+
+    { "step": 3, "part": "brick 1x2", "color": "Black", "pos": [0, 1, 2], "rot": 0 },
+    { "step": 3, "part": "brick 1x2", "color": "Black", "pos": [11, 1, 2], "rot": 0 },
+    { "step": 3, "part": "brick 2x4", "color": "Blue", "pos": [4, 1, 1], "rot": 0 },
+
+    { "step": 4, "part": "brick 2x2", "color": "Black", "pos": [4, 4, 0], "rot": 0 },
+    { "step": 4, "part": "round_brick 2x2", "color": "Red", "pos": [4, 4, 2], "rot": 0 },
+    { "step": 4, "part": "brick 2x2", "color": "Black", "pos": [4, 4, 4], "rot": 0 },
+
+    { "step": 5, "part": "brick 1x6", "color": "Black", "pos": [6, 4, 0], "rot": 90 },
+    { "step": 5, "part": "brick 1x4", "color": "Black", "pos": [11, 4, 1], "rot": 0 },
+    { "step": 5, "part": "brick 1x4", "color": "Black", "pos": [0, 4, 0], "rot": 90 },
+
+    { "step": 6, "part": "brick 1x6", "color": "Black", "pos": [6, 4, 5], "rot": 90 },
+    { "step": 6, "part": "brick 1x4", "color": "Black", "pos": [0, 4, 1], "rot": 0 },
+    { "step": 6, "part": "brick 1x4", "color": "Black", "pos": [0, 4, 5], "rot": 90 },
+
+    { "step": 7, "part": "plate 2x2", "color": "Black", "pos": [4, 7, 0], "rot": 0 },
+    { "step": 7, "part": "round_plate 2x2", "color": "Trans-Black", "pos": [4, 7, 2], "rot": 0 },
+    { "step": 7, "part": "plate 2x2", "color": "Black", "pos": [4, 7, 4], "rot": 0 },
+
+    { "step": 8, "part": "plate 2x6", "color": "Black", "pos": [6, 7, 0], "rot": 0 },
+    { "step": 8, "part": "plate 2x6", "color": "Black", "pos": [8, 7, 0], "rot": 0 },
+    { "step": 8, "part": "plate 1x6", "color": "Black", "pos": [10, 7, 0], "rot": 0 },
+
+    { "step": 9, "part": "plate 2x6", "color": "Black", "pos": [0, 7, 0], "rot": 0 },
+    { "step": 9, "part": "plate 2x6", "color": "Black", "pos": [2, 7, 0], "rot": 0 },
+    { "step": 9, "part": "plate 1x6", "color": "Black", "pos": [11, 7, 0], "rot": 0 },
+
+    { "step": 10, "part": "round_plate_hole 4x4", "color": "Black", "pos": [3, 8, 1], "rot": 0 },
+    { "step": 11, "part": "axle 8", "color": "Black", "pos": [4.5, 4, 2.5], "rot": 0 },
+    { "step": 12, "part": "round_brick 2x2", "color": "Black", "pos": [4, 9, 2], "rot": 0 },
+    { "step": 12, "part": "round_brick 2x2", "color": "Black", "pos": [4, 12, 2], "rot": 0 },
+    { "step": 12, "part": "round_brick 2x2", "color": "Black", "pos": [4, 15, 2], "rot": 0 },
+    { "step": 12, "part": "round_brick 2x2", "color": "Black", "pos": [4, 18, 2], "rot": 0 }
+  ]
+}

@@ -508,14 +508,14 @@
  "steps": {
   "1": [
    {
-    "type": "Brick",
-    "size": "1x8",
+    "type": "Plate",
+    "size": "6x6",
     "color": "Black",
     "qty": 2
    },
    {
-    "type": "Plate",
-    "size": "6x6",
+    "type": "Brick",
+    "size": "1x8",
     "color": "Black",
     "qty": 2
    }
@@ -559,29 +559,29 @@
   "5": [
    {
     "type": "Brick",
-    "size": "1x4",
-    "color": "Black",
-    "qty": 2
-   },
-   {
-    "type": "Brick",
     "size": "1x6",
     "color": "Black",
     "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
    }
   ],
   "6": [
    {
     "type": "Brick",
-    "size": "1x4",
-    "color": "Black",
-    "qty": 2
-   },
-   {
-    "type": "Brick",
     "size": "1x6",
     "color": "Black",
     "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
    }
   ],
   "7": [
@@ -595,36 +595,35 @@
     "type": "Round Plate",
     "size": "2x2",
     "color": "Trans-Black",
-    "qty": 1,
-    "unsure": true
+    "qty": 1
    }
   ],
   "8": [
    {
     "type": "Plate",
-    "size": "1x6",
-    "color": "Black",
-    "qty": 1
-   },
-   {
-    "type": "Plate",
     "size": "2x6",
     "color": "Black",
     "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
    }
   ],
   "9": [
    {
     "type": "Plate",
-    "size": "1x6",
-    "color": "Black",
-    "qty": 1
-   },
-   {
-    "type": "Plate",
     "size": "2x6",
     "color": "Black",
     "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
    }
   ],
   "10": [
@@ -640,8 +639,7 @@
     "type": "Axle",
     "size": "8L",
     "color": "Black",
-    "qty": 1,
-    "unsure": true
+    "qty": 1
    }
   ],
   "12": [
@@ -760,13 +758,13 @@
   "24": [
    {
     "type": "Plate",
-    "size": "2x4",
+    "size": "2x8",
     "color": "Red",
     "qty": 1
    },
    {
     "type": "Plate",
-    "size": "2x8",
+    "size": "2x4",
     "color": "Red",
     "qty": 1
    }
@@ -926,12 +924,6 @@
   "38": [
    {
     "type": "Plate",
-    "size": "1x6",
-    "color": "Red",
-    "qty": 1
-   },
-   {
-    "type": "Plate",
     "size": "2x6",
     "color": "Red",
     "qty": 1
@@ -939,6 +931,12 @@
    {
     "type": "Plate",
     "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "1x6",
     "color": "Red",
     "qty": 1
    }
@@ -1030,12 +1028,6 @@
   "48": [
    {
     "type": "Plate",
-    "size": "1x6",
-    "color": "Red",
-    "qty": 1
-   },
-   {
-    "type": "Plate",
     "size": "2x6",
     "color": "Red",
     "qty": 1
@@ -1043,6 +1035,12 @@
    {
     "type": "Plate",
     "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "1x6",
     "color": "Red",
     "qty": 1
    }
@@ -1085,23 +1083,21 @@
     "type": "Plate",
     "size": "8x8",
     "color": "Dark Bluish Gray",
-    "qty": 1,
-    "unsure": true
+    "qty": 1
    }
   ],
   "55": [
+   {
+    "type": "Round Brick",
+    "size": "4x4",
+    "color": "Light Bluish Gray",
+    "qty": 1
+   },
    {
     "type": "Plate",
     "size": "1x2",
     "color": "Red",
     "qty": 2
-   },
-   {
-    "type": "Round Brick",
-    "size": "4x4",
-    "color": "Light Bluish Gray",
-    "qty": 1,
-    "unsure": true
    }
   ],
   "56": [
@@ -1109,46 +1105,43 @@
     "type": "Round Plate",
     "size": "2x2",
     "color": "Black",
-    "qty": 4,
-    "unsure": true
+    "qty": 4
    }
   ],
   "57": [
    {
-    "type": "Inverted Slope",
-    "size": "2x1",
+    "type": "Stepped Plate",
+    "size": "1x2",
     "color": "Light Bluish Gray",
-    "qty": 4,
-    "unsure": true
+    "qty": 4
    }
   ],
   "58": [
    {
     "type": "Brick",
-    "size": "2x2",
-    "color": "Black",
-    "qty": 1
-   },
-   {
-    "type": "Brick",
     "size": "2x4",
     "color": "Black",
     "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 1
    }
   ],
   "59": [
    {
     "type": "Plate",
-    "size": "2x4",
-    "color": "Light Bluish Gray",
-    "qty": 1
+    "size": "1x8",
+    "color": "Dark Bluish Gray",
+    "qty": 2
    },
    {
     "type": "Plate",
-    "size": "1x8",
-    "color": "Dark Bluish Gray",
-    "qty": 2,
-    "unsure": true
+    "size": "2x4",
+    "color": "Light Bluish Gray",
+    "qty": 1
    }
   ],
   "60": [
@@ -1208,13 +1201,13 @@
   "66": [
    {
     "type": "Brick",
-    "size": "1x4",
+    "size": "1x6",
     "color": "Black",
     "qty": 1
    },
    {
     "type": "Brick",
-    "size": "1x6",
+    "size": "1x4",
     "color": "Black",
     "qty": 1
    }
@@ -1246,13 +1239,13 @@
   "70": [
    {
     "type": "Brick",
-    "size": "1x2",
+    "size": "1x4",
     "color": "Black",
     "qty": 1
    },
    {
     "type": "Brick",
-    "size": "1x4",
+    "size": "1x2",
     "color": "Black",
     "qty": 1
    }
@@ -1330,13 +1323,13 @@
   "79": [
    {
     "type": "Brick",
-    "size": "1x2",
+    "size": "1x6",
     "color": "Black",
     "qty": 1
    },
    {
     "type": "Brick",
-    "size": "1x6",
+    "size": "1x2",
     "color": "Black",
     "qty": 1
    }
@@ -1376,14 +1369,14 @@
   "84": [
    {
     "type": "Plate",
-    "size": "2x10",
-    "color": "Light Bluish Gray",
+    "size": "4x10",
+    "color": "Black",
     "qty": 1
    },
    {
     "type": "Plate",
-    "size": "4x10",
-    "color": "Black",
+    "size": "2x10",
+    "color": "Light Bluish Gray",
     "qty": 1
    }
   ],
@@ -1436,13 +1429,13 @@
   "90": [
    {
     "type": "Brick",
-    "size": "1x6",
+    "size": "1x8",
     "color": "Red",
     "qty": 1
    },
    {
     "type": "Brick",
-    "size": "1x8",
+    "size": "1x6",
     "color": "Red",
     "qty": 1
    }
@@ -1466,13 +1459,13 @@
   "93": [
    {
     "type": "Brick",
-    "size": "1x1",
+    "size": "1x2",
     "color": "Red",
     "qty": 2
    },
    {
     "type": "Brick",
-    "size": "1x2",
+    "size": "1x1",
     "color": "Red",
     "qty": 2
    }
@@ -1480,13 +1473,13 @@
   "94": [
    {
     "type": "Brick",
-    "size": "1x2",
+    "size": "1x6",
     "color": "Red",
     "qty": 1
    },
    {
     "type": "Brick",
-    "size": "1x6",
+    "size": "1x2",
     "color": "Red",
     "qty": 1
    }
@@ -1628,13 +1621,13 @@
   "111": [
    {
     "type": "Plate",
-    "size": "2x4",
+    "size": "1x6",
     "color": "Red",
     "qty": 1
    },
    {
     "type": "Plate",
-    "size": "1x6",
+    "size": "2x4",
     "color": "Red",
     "qty": 1
    }
@@ -1658,5 +1651,6 @@
   "114": [],
   "115": [],
   "116": []
- }
+ },
+ "model": "data/redhat-fedora/model/"
 }

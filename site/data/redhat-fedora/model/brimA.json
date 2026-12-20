@@ -1,0 +1,358 @@
+{
+ "submodel": "hat",
+ "groups": {
+  "brimA": {
+   "attach": 53
+  }
+ },
+ "parts": [
+  {
+   "step": 13,
+   "group": "brimA",
+   "part": "plate 2x6",
+   "color": "Red",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 14,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    0,
+    1,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 14,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    0,
+    1,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 14,
+   "group": "brimA",
+   "part": "plate 2x10",
+   "color": "Red",
+   "pos": [
+    1,
+    1,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 15,
+   "group": "brimA",
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    1,
+    2,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 15,
+   "group": "brimA",
+   "part": "plate 2x12",
+   "color": "Red",
+   "pos": [
+    2,
+    2,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 16,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    2,
+    3,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 16,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    2,
+    3,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 16,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    2,
+    3,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 16,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    2,
+    3,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 16,
+   "group": "brimA",
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    2,
+    3,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 17,
+   "group": "brimA",
+   "part": "plate 4x4",
+   "color": "Red",
+   "pos": [
+    3,
+    3,
+    -4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 17,
+   "group": "brimA",
+   "part": "plate 4x4",
+   "color": "Red",
+   "pos": [
+    3,
+    3,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 18,
+   "group": "brimA",
+   "part": "plate 2x12",
+   "color": "Red",
+   "pos": [
+    5,
+    4,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 19,
+   "group": "brimA",
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    4,
+    4,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 19,
+   "group": "brimA",
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    4,
+    4,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 19,
+   "group": "brimA",
+   "part": "plate 1x8",
+   "color": "Red",
+   "pos": [
+    3,
+    4,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 20,
+   "group": "brimA",
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    4,
+    4,
+    -5
+   ],
+   "rot": 90
+  },
+  {
+   "step": 20,
+   "group": "brimA",
+   "part": "plate 2x4",
+   "color": "Red",
+   "pos": [
+    4,
+    4,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "step": 21,
+   "group": "brimA",
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    -6
+   ],
+   "rot": 90
+  },
+  {
+   "step": 21,
+   "group": "brimA",
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    6,
+    5,
+    -4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 21,
+   "group": "brimA",
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    6,
+    5,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "step": 21,
+   "group": "brimA",
+   "part": "plate 2x8",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    6,
+    6,
+    -4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    5,
+    5,
+    7
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "group": "brimA",
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    6,
+    6,
+    8
+   ],
+   "rot": 0
+  }
+ ]
+}

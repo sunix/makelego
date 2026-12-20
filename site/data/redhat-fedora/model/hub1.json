@@ -1,0 +1,723 @@
+{
+ "submodel": "hat",
+ "views": {
+  "55": {
+   "az": -90,
+   "el": -80
+  },
+  "56": {
+   "az": -90,
+   "el": -80
+  },
+  "57": {
+   "az": -90,
+   "el": -80
+  }
+ },
+ "parts": [
+  {
+   "step": 54,
+   "part": "plate 8x8",
+   "color": "Dark Bluish Gray",
+   "pos": [
+    8,
+    7,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 55,
+   "part": "round_brick 4x4",
+   "color": "Light Bluish Gray",
+   "pos": [
+    10,
+    4,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 55,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    6,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 55,
+   "part": "plate 1x2",
+   "color": "Red",
+   "pos": [
+    8,
+    6,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 56,
+   "part": "round_plate 2x2",
+   "color": "Black",
+   "pos": [
+    11,
+    5,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 56,
+   "part": "round_plate 2x2",
+   "color": "Black",
+   "pos": [
+    11,
+    5,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 56,
+   "part": "round_plate 2x2",
+   "color": "Black",
+   "pos": [
+    19,
+    5,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 56,
+   "part": "round_plate 2x2",
+   "color": "Black",
+   "pos": [
+    19,
+    5,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 57,
+   "part": "step_plate 1x2",
+   "color": "Light Bluish Gray",
+   "pos": [
+    7,
+    4,
+    -1
+   ],
+   "rot": 270
+  },
+  {
+   "step": 57,
+   "part": "step_plate 1x2",
+   "color": "Light Bluish Gray",
+   "pos": [
+    6,
+    3,
+    1
+   ],
+   "rot": 270
+  },
+  {
+   "step": 57,
+   "part": "step_plate 1x2",
+   "color": "Light Bluish Gray",
+   "pos": [
+    6,
+    3,
+    4
+   ],
+   "rot": 270
+  },
+  {
+   "step": 57,
+   "part": "step_plate 1x2",
+   "color": "Light Bluish Gray",
+   "pos": [
+    7,
+    4,
+    6
+   ],
+   "rot": 270
+  },
+  {
+   "step": 58,
+   "part": "brick 2x4",
+   "color": "Black",
+   "pos": [
+    6,
+    5,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 58,
+   "part": "brick 2x2",
+   "color": "Black",
+   "pos": [
+    6,
+    5,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 58,
+   "part": "brick 2x4",
+   "color": "Black",
+   "pos": [
+    6,
+    5,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 59,
+   "part": "plate 1x8",
+   "color": "Dark Bluish Gray",
+   "pos": [
+    6,
+    8,
+    1
+   ],
+   "rot": 90
+  },
+  {
+   "step": 59,
+   "part": "plate 1x8",
+   "color": "Dark Bluish Gray",
+   "pos": [
+    6,
+    8,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 59,
+   "part": "plate 2x4",
+   "color": "Light Bluish Gray",
+   "pos": [
+    14,
+    8,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 60,
+   "part": "plate 1x10",
+   "color": "Black",
+   "pos": [
+    16,
+    8,
+    -2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 61,
+   "part": "plate 1x10",
+   "color": "Black",
+   "pos": [
+    6,
+    8,
+    -2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 61,
+   "part": "plate 1x10",
+   "color": "Black",
+   "pos": [
+    6,
+    8,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 62,
+   "part": "plate 1x2",
+   "color": "Black",
+   "pos": [
+    13,
+    9,
+    -4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 62,
+   "part": "plate 1x2",
+   "color": "Black",
+   "pos": [
+    13,
+    9,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "step": 63,
+   "part": "brick 1x12",
+   "color": "Light Bluish Gray",
+   "pos": [
+    6,
+    9,
+    1
+   ],
+   "rot": 90
+  },
+  {
+   "step": 63,
+   "part": "brick 1x12",
+   "color": "Light Bluish Gray",
+   "pos": [
+    6,
+    9,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 64,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    7,
+    8,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 64,
+   "part": "brick 2x2",
+   "color": "Red",
+   "pos": [
+    7,
+    8,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 65,
+   "part": "brick 1x1",
+   "color": "Red",
+   "pos": [
+    16,
+    9,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 65,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    17,
+    9,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 65,
+   "part": "brick 1x1",
+   "color": "Red",
+   "pos": [
+    16,
+    9,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "step": 66,
+   "part": "brick 1x6",
+   "color": "Black",
+   "pos": [
+    5,
+    6,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 66,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    4,
+    5,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 67,
+   "part": "brick 1x1",
+   "color": "Black",
+   "pos": [
+    5,
+    6,
+    -1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 67,
+   "part": "brick 1x1",
+   "color": "Black",
+   "pos": [
+    5,
+    6,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 68,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    7,
+    6,
+    -3
+   ],
+   "rot": 90
+  },
+  {
+   "step": 68,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    7,
+    6,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "step": 69,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    5,
+    9,
+    -1
+   ],
+   "rot": 180
+  },
+  {
+   "step": 69,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    5,
+    9,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "step": 70,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    5,
+    9,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 70,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    4,
+    8,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 71,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    7,
+    9,
+    -3
+   ],
+   "rot": 180
+  },
+  {
+   "step": 71,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    7,
+    9,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 72,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    17,
+    9,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "step": 72,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    17,
+    9,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "step": 72,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    18,
+    9,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "step": 73,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    16,
+    9,
+    -2
+   ],
+   "rot": 270
+  },
+  {
+   "step": 73,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    16,
+    9,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 74,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    14,
+    9,
+    -3
+   ],
+   "rot": 180
+  },
+  {
+   "step": 74,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    14,
+    9,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 75,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    12,
+    9,
+    -2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 75,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    12,
+    9,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 76,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    11,
+    8,
+    -3
+   ],
+   "rot": 90
+  },
+  {
+   "step": 76,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    11,
+    8,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "step": 77,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    9,
+    9,
+    -3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 77,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    9,
+    9,
+    7
+   ],
+   "rot": 270
+  },
+  {
+   "step": 78,
+   "part": "brick 1x3",
+   "color": "Black",
+   "pos": [
+    10,
+    8,
+    -4
+   ],
+   "rot": 90
+  },
+  {
+   "step": 78,
+   "part": "brick 1x3",
+   "color": "Black",
+   "pos": [
+    10,
+    8,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "step": 79,
+   "part": "brick 1x6",
+   "color": "Black",
+   "pos": [
+    17,
+    12,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 79,
+   "part": "brick 1x2",
+   "color": "Black",
+   "pos": [
+    18,
+    12,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 80,
+   "part": "plate 1x6",
+   "color": "Red",
+   "pos": [
+    16,
+    12,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 81,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    15,
+    12,
+    -2
+   ],
+   "rot": 90
+  },
+  {
+   "step": 81,
+   "part": "corner_brick 2x2",
+   "color": "Black",
+   "pos": [
+    15,
+    12,
+    6
+   ],
+   "rot": 180
+  },
+  {
+   "step": 82,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    11,
+    11,
+    -3
+   ],
+   "rot": 90
+  },
+  {
+   "step": 82,
+   "part": "brick 1x4",
+   "color": "Black",
+   "pos": [
+    11,
+    11,
+    8
+   ],
+   "rot": 90
+  }
+ ]
+}

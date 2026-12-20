@@ -80,7 +80,7 @@ h2 { font-size: 18px; margin: 0 0 10px; }
 .badge.warn { color: var(--warn); border-color: #6b5520; }
 
 /* Viewer */
-.viewer { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; height: calc(100dvh - var(--top) - 40px); }
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; height: calc(100dvh - var(--top) - 120px); min-height: 420px; }
 .stage { position: relative; background: #0e0e11; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 .stage .imgwrap { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; touch-action: pan-y pinch-zoom; }
 .stage img.page { max-width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; cursor: zoom-in; }
@@ -182,3 +182,26 @@ dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; ma
   .edrow { grid-template-columns: 1fr 1fr; }
   .crumbs { display: none; }
 }
+
+/* Instructions 3D */
+.stage3d { background: radial-gradient(ellipse at 50% 40%, #f7f8fa 0%, #e3e6eb 100%); }
+.stage3d .canvwrap { flex: 1; min-height: 0; position: relative; }
+.stage3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage3d canvas:active { cursor: grabbing; }
+.stage3d .footer { color: var(--text); }
+.stage3d .navbtn { background: rgba(32,32,38,.82); color: #fff; }
+.callout { position: absolute; left: 14px; top: 12px; display: flex; align-items: flex-start; gap: 12px; pointer-events: none; z-index: 2; }
+.stepbig { font: 800 44px/1 system-ui, sans-serif; color: #1d1d21; min-width: 40px; }
+.callbox { display: flex; flex-wrap: wrap; gap: 4px; max-width: min(520px, 62vw); background: #dbeaf5; border: 1.5px solid #39424e; border-radius: 6px; padding: 6px 8px; }
+.callbox figure { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.callbox img { width: 72px; height: 72px; object-fit: contain; }
+.callbox figcaption { color: #1d1d21; font: 600 13px system-ui, sans-serif; margin-top: -6px; padding-left: 4px; }
+.callbox .swatch { margin: 20px; }
+.stagetools { position: absolute; right: 12px; top: 12px; z-index: 2; display: flex; gap: 6px; }
+.hint3d { position: absolute; left: 50%; transform: translateX(-50%); bottom: 58px; font-size: 12px; color: #5a5f68; pointer-events: none; white-space: nowrap; }
+@media (max-width: 640px) {
+  .stepbig { font-size: 32px; min-width: 28px; }
+  .callbox img { width: 52px; height: 52px; }
+  .hint3d { display: none; }
+}
+.note { background: #2b2f3a; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin: 4px 0 12px; }

@@ -3,6 +3,6 @@
   "id": "redhat-fedora",
   "title": "Red Hat Fedora",
   "manifest": "data/redhat-fedora/set.json",
-  "cover": "data/redhat-fedora/thumbs/p003.jpg"
+  "cover": "data/redhat-fedora/cover.png"
  }
 ]
