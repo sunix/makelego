@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MakeLego · Instructions de montage</title>
+<meta name="description" content="Instructions de montage LEGO hors-ligne, avec liste des pièces.">
+<meta name="theme-color" content="#16161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Bibliothèque">
+    <img src="icons/icon.svg" alt="" width="28" height="28"><span>MakeLego</span>
+  </a>
+  <nav id="crumbs" class="crumbs"></nav>
+  <div class="topbar-actions">
+    <button id="installBtn" class="btn ghost" hidden>Installer</button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="importDialog">
+  <form method="dialog" id="importForm">
+    <h2>Ajouter des instructions</h2>
+    <label>Titre
+      <input name="title" required placeholder="Ex. Vaisseau spatial 6929">
+    </label>
+    <label>Fichier(s)
+      <input name="files" type="file" accept="application/pdf,image/*,.json" multiple required>
+    </label>
+    <p class="hint">Un PDF, plusieurs images (une par page), ou un export <code>.json</code> MakeLego.
+      Tout est stocké localement dans ce navigateur, et reste disponible hors-ligne.</p>
+    <div class="progress" hidden><div class="bar"></div><span class="label"></span></div>
+    <menu>
+      <button value="cancel" class="btn ghost" formnovalidate>Annuler</button>
+      <button value="ok" class="btn primary" id="importGo">Importer</button>
+    </menu>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

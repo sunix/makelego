@@ -1,0 +1,1662 @@
+{
+ "id": "redhat-fedora",
+ "title": "Red Hat Fedora",
+ "subtitle": "Building openness. Together.",
+ "info": {
+  "pieces": 249,
+  "steps": 116,
+  "size": "21 × 16 × 18 cm",
+  "time": "90 min"
+ },
+ "pages": [
+  {
+   "img": "data/redhat-fedora/pages/p001.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p001.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/redhat-fedora/pages/p002.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p002.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/redhat-fedora/pages/p003.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p003.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/redhat-fedora/pages/p004.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p004.jpg",
+   "steps": [
+    1,
+    2
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p005.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p005.jpg",
+   "steps": [
+    3,
+    4
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p006.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p006.jpg",
+   "steps": [
+    5,
+    6
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p007.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p007.jpg",
+   "steps": [
+    7,
+    8
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p008.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p008.jpg",
+   "steps": [
+    9,
+    10
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p009.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p009.jpg",
+   "steps": [
+    11,
+    12
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p010.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p010.jpg",
+   "steps": [
+    13,
+    14
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p011.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p011.jpg",
+   "steps": [
+    15,
+    16
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p012.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p012.jpg",
+   "steps": [
+    17,
+    18
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p013.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p013.jpg",
+   "steps": [
+    19,
+    20
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p014.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p014.jpg",
+   "steps": [
+    21,
+    22
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p015.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p015.jpg",
+   "steps": [
+    23,
+    24
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p016.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p016.jpg",
+   "steps": [
+    25,
+    26
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p017.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p017.jpg",
+   "steps": [
+    27,
+    28
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p018.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p018.jpg",
+   "steps": [
+    29,
+    30
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p019.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p019.jpg",
+   "steps": [
+    31,
+    32
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p020.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p020.jpg",
+   "steps": [
+    33,
+    34
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p021.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p021.jpg",
+   "steps": [
+    35,
+    36
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p022.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p022.jpg",
+   "steps": [
+    37,
+    38
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p023.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p023.jpg",
+   "steps": [
+    39,
+    40
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p024.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p024.jpg",
+   "steps": [
+    41,
+    42
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p025.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p025.jpg",
+   "steps": [
+    43,
+    44
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p026.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p026.jpg",
+   "steps": [
+    45,
+    46
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p027.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p027.jpg",
+   "steps": [
+    47,
+    48
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p028.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p028.jpg",
+   "steps": [
+    49,
+    50
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p029.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p029.jpg",
+   "steps": [
+    51,
+    52
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p030.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p030.jpg",
+   "steps": [
+    53,
+    54
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p031.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p031.jpg",
+   "steps": [
+    55,
+    56
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p032.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p032.jpg",
+   "steps": [
+    57,
+    58
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p033.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p033.jpg",
+   "steps": [
+    59,
+    60
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p034.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p034.jpg",
+   "steps": [
+    61,
+    62
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p035.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p035.jpg",
+   "steps": [
+    63,
+    64
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p036.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p036.jpg",
+   "steps": [
+    65,
+    66
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p037.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p037.jpg",
+   "steps": [
+    67,
+    68
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p038.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p038.jpg",
+   "steps": [
+    69,
+    70
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p039.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p039.jpg",
+   "steps": [
+    71,
+    72
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p040.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p040.jpg",
+   "steps": [
+    73,
+    74
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p041.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p041.jpg",
+   "steps": [
+    75,
+    76
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p042.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p042.jpg",
+   "steps": [
+    77,
+    78
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p043.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p043.jpg",
+   "steps": [
+    79,
+    80
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p044.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p044.jpg",
+   "steps": [
+    81,
+    82
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p045.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p045.jpg",
+   "steps": [
+    83,
+    84
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p046.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p046.jpg",
+   "steps": [
+    85,
+    86
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p047.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p047.jpg",
+   "steps": [
+    87,
+    88
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p048.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p048.jpg",
+   "steps": [
+    89,
+    90
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p049.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p049.jpg",
+   "steps": [
+    91,
+    92
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p050.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p050.jpg",
+   "steps": [
+    93,
+    94
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p051.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p051.jpg",
+   "steps": [
+    95,
+    96
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p052.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p052.jpg",
+   "steps": [
+    97,
+    98
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p053.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p053.jpg",
+   "steps": [
+    99,
+    100
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p054.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p054.jpg",
+   "steps": [
+    101,
+    102
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p055.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p055.jpg",
+   "steps": [
+    103,
+    104
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p056.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p056.jpg",
+   "steps": [
+    105,
+    106
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p057.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p057.jpg",
+   "steps": [
+    107,
+    108
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p058.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p058.jpg",
+   "steps": [
+    109,
+    110
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p059.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p059.jpg",
+   "steps": [
+    111,
+    112
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p060.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p060.jpg",
+   "steps": [
+    113,
+    114
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p061.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p061.jpg",
+   "steps": [
+    115
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p062.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p062.jpg",
+   "steps": [
+    116
+   ]
+  },
+  {
+   "img": "data/redhat-fedora/pages/p063.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p063.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/redhat-fedora/pages/p064.jpg",
+   "thumb": "data/redhat-fedora/thumbs/p064.jpg",
+   "steps": []
+  }
+ ],
+ "steps": {
+  "1": [
+   {
+    "type": "Brick",
+    "size": "1x8",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "6x6",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "2": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 4
+   }
+  ],
+  "3": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "2x4",
+    "color": "Blue",
+    "qty": 1
+   }
+  ],
+  "4": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Round Brick",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "5": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "6": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "7": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Round Plate",
+    "size": "2x2",
+    "color": "Trans-Black",
+    "qty": 1,
+    "unsure": true
+   }
+  ],
+  "8": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "9": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "10": [
+   {
+    "type": "Round Plate with hole",
+    "size": "4x4",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "11": [
+   {
+    "type": "Axle",
+    "size": "8L",
+    "color": "Black",
+    "qty": 1,
+    "unsure": true
+   }
+  ],
+  "12": [
+   {
+    "type": "Round Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 4
+   }
+  ],
+  "13": [
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "14": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "2x10",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "15": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x12",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "16": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 4
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "17": [
+   {
+    "type": "Plate",
+    "size": "4x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "18": [
+   {
+    "type": "Plate",
+    "size": "2x12",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "19": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "20": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "21": [
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 4
+   }
+  ],
+  "22": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 6
+   }
+  ],
+  "23": [],
+  "24": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "25": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "26": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "1x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "27": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "28": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "29": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "2x10",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "30": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "31": [
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x12",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "32": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "33": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "34": [
+   {
+    "type": "Corner Plate",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "35": [
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Blue",
+    "qty": 1
+   }
+  ],
+  "36": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "37": [
+   {
+    "type": "Plate",
+    "size": "1x3",
+    "color": "Blue",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "38": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "39": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "40": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "41": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "42": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "43": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "44": [
+   {
+    "type": "Corner Plate",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "45": [
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Blue",
+    "qty": 1
+   }
+  ],
+  "46": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "47": [
+   {
+    "type": "Plate",
+    "size": "1x3",
+    "color": "Blue",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "48": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "49": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "50": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "51": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "52": [
+   {
+    "type": "Plate",
+    "size": "1x4",
+    "color": "Light Bluish Gray",
+    "qty": 2
+   }
+  ],
+  "53": [],
+  "54": [
+   {
+    "type": "Plate",
+    "size": "8x8",
+    "color": "Dark Bluish Gray",
+    "qty": 1,
+    "unsure": true
+   }
+  ],
+  "55": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Round Brick",
+    "size": "4x4",
+    "color": "Light Bluish Gray",
+    "qty": 1,
+    "unsure": true
+   }
+  ],
+  "56": [
+   {
+    "type": "Round Plate",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 4,
+    "unsure": true
+   }
+  ],
+  "57": [
+   {
+    "type": "Inverted Slope",
+    "size": "2x1",
+    "color": "Light Bluish Gray",
+    "qty": 4,
+    "unsure": true
+   }
+  ],
+  "58": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "2x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "59": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Light Bluish Gray",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "Dark Bluish Gray",
+    "qty": 2,
+    "unsure": true
+   }
+  ],
+  "60": [
+   {
+    "type": "Plate",
+    "size": "1x10",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "61": [
+   {
+    "type": "Plate",
+    "size": "1x10",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "62": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "63": [
+   {
+    "type": "Brick",
+    "size": "1x12",
+    "color": "Light Bluish Gray",
+    "qty": 2
+   }
+  ],
+  "64": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "65": [
+   {
+    "type": "Brick",
+    "size": "1x1",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "66": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "67": [
+   {
+    "type": "Brick",
+    "size": "1x1",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "68": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "69": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "70": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "71": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "72": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "73": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "74": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "75": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "76": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "77": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "78": [
+   {
+    "type": "Brick",
+    "size": "1x3",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "79": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "80": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "81": [
+   {
+    "type": "Corner Brick",
+    "size": "2x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "82": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "83": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "84": [
+   {
+    "type": "Plate",
+    "size": "2x10",
+    "color": "Light Bluish Gray",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "4x10",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "85": [
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Blue",
+    "qty": 2
+   }
+  ],
+  "86": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "87": [
+   {
+    "type": "Plate",
+    "size": "1x4",
+    "color": "Light Bluish Gray",
+    "qty": 2
+   }
+  ],
+  "88": [
+   {
+    "type": "Brick",
+    "size": "1x1",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "89": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "90": [
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "91": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 4
+   }
+  ],
+  "92": [
+   {
+    "type": "Brick",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 3
+   }
+  ],
+  "93": [
+   {
+    "type": "Brick",
+    "size": "1x1",
+    "color": "Red",
+    "qty": 2
+   },
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "94": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "95": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "96": [
+   {
+    "type": "Brick",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "97": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Blue",
+    "qty": 2
+   }
+  ],
+  "98": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Brick",
+    "size": "1x2x2",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "99": [
+   {
+    "type": "Brick",
+    "size": "1x4",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "100": [
+   {
+    "type": "Brick",
+    "size": "1x2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "101": [
+   {
+    "type": "Brick",
+    "size": "1x2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "102": [
+   {
+    "type": "Brick",
+    "size": "1x2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "103": [
+   {
+    "type": "Brick",
+    "size": "1x2x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "104": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "105": [
+   {
+    "type": "Brick",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "106": [
+   {
+    "type": "Brick",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 3
+   }
+  ],
+  "107": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Yellow",
+    "qty": 1
+   }
+  ],
+  "108": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "109": [
+   {
+    "type": "Plate",
+    "size": "2x8",
+    "color": "Red",
+    "qty": 2
+   }
+  ],
+  "110": [
+   {
+    "type": "Plate",
+    "size": "4x8",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "111": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Red",
+    "qty": 1
+   }
+  ],
+  "112": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Red",
+    "qty": 3
+   }
+  ],
+  "113": [
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "Red",
+    "qty": 4
+   }
+  ],
+  "114": [],
+  "115": [],
+  "116": []
+ }
+}
