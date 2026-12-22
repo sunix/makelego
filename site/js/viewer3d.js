@@ -122,3 +122,28 @@ export function partThumb(part, color, size = 112) {
   thumbCache.set(key, url);
   return url;
 }
+
+// Visionneuse d'une seule pièce, que l'on peut tourner ; tourne doucement tant qu'on n'y touche pas.
+export function mountPart(canvas, part, color) {
+  const ctx = L.createRenderer(canvas);
+  ctx.renderer.setClearColor(0x000000, 0);
+  const g = new THREE.Group(); g.add(L.partObject({ part, color, pos: [0, 0, 0], rot: 0 }));
+  const box = new THREE.Box3().setFromObject(g); const c = box.getCenter(new THREE.Vector3());
+  g.children[0].position.sub(c); // centre la pièce pour la faire tourner sur elle-même
+  L.setContent(ctx, g);
+  const controls = new OrbitControls(ctx.camera, canvas);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.autoRotate = true; controls.autoRotateSpeed = 2.5;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+  const fit = () => {
+    const r = canvas.getBoundingClientRect();
+    L.resize(ctx, Math.max(50, Math.round(r.width)), Math.max(50, Math.round(r.height)));
+    L.frame(ctx, g, { az: -40, el: 30 }, { fill: 0.8 });
+    controls.target.set(0, 0, 0); controls.update();
+  };
+  const ro = new ResizeObserver(fit); ro.observe(canvas); fit();
+  let raf = 0;
+  const loop = () => { controls.update(); ctx.renderer.render(ctx.scene, ctx.camera); raf = requestAnimationFrame(loop); };
+  loop();
+  return { destroy() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); ctx.renderer.dispose(); } };
+}

@@ -1,7 +1,7 @@
 // Service worker MakeLego
 // - coquille de l'app : réseau d'abord (mise à jour), repli sur le cache hors-ligne
 // - images des notices (data/**.jpg) : cache d'abord, ajoutées au fil de la lecture
-const SHELL = 'ml-shell-v4';
+const SHELL = 'ml-shell-v5';
 const DATA = 'ml-data-v1';
 const SHELL_FILES = [
   './', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest',

@@ -35,6 +35,19 @@ export function partInfo(id) {
   return { type: t, size: s };
 }
 
+// Inverse de partInfo : type/dimensions d'inventaire → identifiant de pièce du modèle (null si forme inconnue)
+const KIND_OF = { 'Brick': 'brick', 'Plate': 'plate', 'Tile': 'tile', 'Round Brick': 'round_brick', 'Round Plate': 'round_plate',
+  'Round Plate with hole': 'round_plate_hole', 'Round Tile': 'round_tile', 'Corner Brick': 'corner_brick', 'Corner Plate': 'corner_plate',
+  'Inverted Slope': 'inv_slope', 'Stepped Plate': 'step_plate', 'Slope': 'slope', 'Jumper Plate': 'jumper', 'Axle': 'axle' };
+export function modelId(type, size = '') {
+  const kind = KIND_OF[type];
+  if (!kind) return null;
+  let s = size;
+  if (kind === 'axle') s = size.replace(/L$/, '');
+  if (kind === 'inv_slope' || kind === 'slope') { const [a, b] = size.split('x'); s = `${b}x${a}`; }
+  return `${kind} ${s}`;
+}
+
 /* ---------- Définition des formes ---------- */
 function rect(x0, z0, x1, z1) { return [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]; }
 function gridStuds(a, b, skip = () => false) {

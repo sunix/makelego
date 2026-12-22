@@ -33,7 +33,7 @@ const COLORS = {
 const TYPES = {
   'Brick': 'Brique', 'Plate': 'Plaque', 'Tile': 'Plaque lisse', 'Round Brick': 'Brique ronde',
   'Round Plate': 'Plaque ronde', 'Round Plate with hole': 'Plaque ronde trouée', 'Round Tile': 'Plaque ronde lisse',
-  'Corner Brick': "Brique d'angle", 'Corner Plate': "Plaque d'angle", 'Slope': 'Pente', 'Inverted Slope': 'Pente inversée', 'Stepped Plate': 'Plaque 1x2 en escalier',
+  'Corner Brick': "Brique d'angle", 'Corner Plate': "Plaque d'angle", 'Slope': 'Pente', 'Inverted Slope': 'Pente inversée', 'Stepped Plate': 'Pente courbe inversée',
   'Wedge Plate': 'Plaque biseautée', 'Jumper Plate': 'Plaque jumper', 'Technic Brick': 'Brique Technic',
   'Axle': 'Axe', 'Bar': 'Barre', 'Other': 'Autre',
 };
@@ -48,7 +48,7 @@ const BL_PART = {
   'Plate|4x8': '3035', 'Plate|4x10': '3030', 'Plate|4x12': '3029', 'Plate|6x6': '3958', 'Plate|6x8': '3036', 'Plate|6x10': '3033',
   'Plate|6x12': '3028', 'Plate|8x8': '41539',
   'Tile|1x1': '3070b', 'Tile|1x2': '3069b', 'Tile|1x4': '2431', 'Tile|2x2': '3068b',
-  'Corner Brick|2x2': '2357', 'Corner Plate|2x2': '2420', 'Jumper Plate|1x2': '15573',
+  'Corner Brick|2x2': '2357', 'Stepped Plate|1x2': '24201', 'Corner Plate|2x2': '2420', 'Jumper Plate|1x2': '15573',
   'Round Brick|2x2': '3941', 'Round Brick|4x4': '87081', 'Round Plate|1x1': '4073', 'Round Plate|2x2': '4032',
   'Round Plate with hole|4x4': '60474', 'Round Tile|1x1': '98138', 'Round Tile|2x2': '14769',
   'Axle|3L': '4519', 'Axle|4L': '3705', 'Axle|5L': '32073', 'Axle|6L': '3706', 'Axle|8L': '3707', 'Axle|10L': '3737', 'Axle|12L': '3708',
@@ -174,9 +174,31 @@ function toast(msg, ms = 2400) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms);
 }
 function crumbs(html) { $('#crumbs').innerHTML = html; }
+// Vignette 3D de la pièce (si le moteur 3D est chargé et la forme connue), sinon pastille de couleur
+let V3 = null; // module viewer3d, chargé à la demande
+function partIcon(p) {
+  const mid = V3?.L.modelId(p.type, p.size);
+  if (!mid) return swatch(p);
+  return `<img class="pthumb" src="${V3.partThumb(mid, p.color)}" alt="" data-mid="${esc(mid)}" data-type="${esc(p.type)}" data-size="${esc(p.size)}" data-color="${esc(p.color)}" title="Voir en 3D">`;
+}
+async function loadV3() { V3 ??= await import('./js/viewer3d.js'); return V3; }
+async function showPart3D(p) {
+  const V = await loadV3();
+  const mid = V.L.modelId(p.type, p.size); if (!mid) return;
+  const d = document.createElement('dialog'); d.className = 'part3d';
+  d.innerHTML = `<div class="p3head"><div><b>${esc(partLabel(p))}</b><div class="muted">${esc(colorName(p.color))} · ${refLink(p)}</div></div>
+    <button class="btn small ghost" value="close" aria-label="Fermer">✕</button></div>
+    <canvas></canvas><p class="hint">Faites glisser pour tourner, pincez ou molette pour zoomer.</p>`;
+  document.body.append(d);
+  const v = V.mountPart(d.querySelector('canvas'), mid, p.color);
+  d.querySelector('button').onclick = () => d.close();
+  d.onclick = (e) => { if (e.target === d) d.close(); };
+  d.onclose = () => { v.destroy(); d.remove(); };
+  d.showModal();
+}
 function swatch(p) { return `<span class="swatch ${FLAT.has(p.type) ? 'flat' : ''}" style="background:${colorHex(p.color)}" title="${esc(colorName(p.color))}"></span>`; }
 function partRow(p, extra = '') {
-  return `<div class="part">${swatch(p)}
+  return `<div class="part">${partIcon(p)}
     <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine : vérifiez sur la page">⚠︎</span>' : ''}
       <small>${esc(colorName(p.color))} · ${refLink(p)}</small></div>${extra || `<span class="qty">×${p.qty}</span>`}</div>`;
 }
@@ -497,7 +519,7 @@ async function viewParts(id) {
               if (st.group === 'step') return partRow(p);
               const k = partKey(p), f = Math.min(found[k] ?? 0, p.qty);
               const steps = [...new Set(p.steps)];
-              return `<div class="part ${f >= p.qty ? 'done' : ''}" data-k="${esc(k)}" data-q="${p.qty}">${swatch(p)}
+              return `<div class="part ${f >= p.qty ? 'done' : ''}" data-k="${esc(k)}" data-q="${p.qty}">${partIcon(p)}
                 <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine">⚠︎</span>' : ''}
                 <small>${esc(colorName(p.color))} · ${refLink(p)} · étape${steps.length > 1 ? 's' : ''} ${steps.slice(0, 6).join(', ')}${steps.length > 6 ? '…' : ''}</small></div>
                 <div class="tally"><button data-d="-1" aria-label="Moins">−</button><span class="val">${f} / ${p.qty}</span><button data-d="1" aria-label="Plus">+</button></div></div>`;
@@ -522,6 +544,8 @@ async function viewParts(id) {
     };
     $('#groups').onclick = (e) => {
       if (e.target.closest('a')) return;
+      const th = e.target.closest('.pthumb');
+      if (th) return showPart3D({ type: th.dataset.type, size: th.dataset.size, color: th.dataset.color });
       const b = e.target.closest('.tally button'); const row = e.target.closest('.part[data-k]');
       if (!row) return;
       const k = row.dataset.k, q = +row.dataset.q;
@@ -531,6 +555,7 @@ async function viewParts(id) {
     };
   };
   draw();
+  if (!V3) loadV3().then(() => { if (location.hash.endsWith('/parts')) { const y = scrollY; draw(); scrollTo(0, y); } }).catch(() => {});
 }
 const sizeNum = (s) => (s || '').split(/x|L/).filter(Boolean).reduce((a, n) => a * (+n || 1), 1);
 
