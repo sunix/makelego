@@ -205,3 +205,8 @@ dialog menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; ma
   .hint3d { display: none; }
 }
 .note { background: #2b2f3a; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin: 4px 0 12px; }
+
+/* Références LEGO / achat */
+.part a.ref { color: var(--accent, #0b57b8); text-decoration: none; white-space: nowrap; }
+.part a.ref:hover { text-decoration: underline; }
+.buy .small { font-size: 12px; margin-top: 6px; line-height: 1.35; }

@@ -37,6 +37,33 @@ const TYPES = {
   'Wedge Plate': 'Plaque biseautée', 'Jumper Plate': 'Plaque jumper', 'Technic Brick': 'Brique Technic',
   'Axle': 'Axe', 'Bar': 'Barre', 'Other': 'Autre',
 };
+/* Références LEGO (numéros BrickLink, souvent identiques au design ID LEGO) */
+const BL_PART = {
+  'Brick|1x1': '3005', 'Brick|1x2': '3004', 'Brick|1x3': '3622', 'Brick|1x4': '3010', 'Brick|1x6': '3009', 'Brick|1x8': '3008',
+  'Brick|1x10': '6111', 'Brick|1x12': '6112', 'Brick|1x16': '2465', 'Brick|2x2': '3003', 'Brick|2x3': '3002', 'Brick|2x4': '3001',
+  'Brick|2x6': '2456', 'Brick|2x8': '3007', 'Brick|2x10': '3006', 'Brick|1x2x2': '3245c',
+  'Plate|1x1': '3024', 'Plate|1x2': '3023', 'Plate|1x3': '3623', 'Plate|1x4': '3710', 'Plate|1x6': '3666', 'Plate|1x8': '3460',
+  'Plate|1x10': '4477', 'Plate|1x12': '60479', 'Plate|2x2': '3022', 'Plate|2x3': '3021', 'Plate|2x4': '3020', 'Plate|2x6': '3795',
+  'Plate|2x8': '3034', 'Plate|2x10': '3832', 'Plate|2x12': '2445', 'Plate|2x16': '4282', 'Plate|4x4': '3031', 'Plate|4x6': '3032',
+  'Plate|4x8': '3035', 'Plate|4x10': '3030', 'Plate|4x12': '3029', 'Plate|6x6': '3958', 'Plate|6x8': '3036', 'Plate|6x10': '3033',
+  'Plate|6x12': '3028', 'Plate|8x8': '41539',
+  'Tile|1x1': '3070b', 'Tile|1x2': '3069b', 'Tile|1x4': '2431', 'Tile|2x2': '3068b',
+  'Corner Brick|2x2': '2357', 'Corner Plate|2x2': '2420', 'Jumper Plate|1x2': '15573',
+  'Round Brick|2x2': '3941', 'Round Brick|4x4': '87081', 'Round Plate|1x1': '4073', 'Round Plate|2x2': '4032',
+  'Round Plate with hole|4x4': '60474', 'Round Tile|1x1': '98138', 'Round Tile|2x2': '14769',
+  'Axle|3L': '4519', 'Axle|4L': '3705', 'Axle|5L': '32073', 'Axle|6L': '3706', 'Axle|8L': '3707', 'Axle|10L': '3737', 'Axle|12L': '3708',
+};
+const BL_COLOR = {
+  'White': 1, 'Tan': 2, 'Yellow': 3, 'Orange': 4, 'Red': 5, 'Green': 6, 'Blue': 7, 'Black': 11, 'Trans-Clear': 12,
+  'Trans-Black': 13, 'Trans-Red': 17, 'Lime': 34, 'Dark Red': 59, 'Dark Blue': 63, 'Dark Tan': 69, 'Dark Bluish Gray': 85,
+  'Light Bluish Gray': 86, 'Reddish Brown': 88, 'Flat Silver': 95, 'Pearl Gold': 115, 'Medium Azure': 156,
+};
+const partRef = (p) => p.ref ?? BL_PART[`${p.type}|${p.size}`] ?? null;
+function refLink(p) {
+  const r = partRef(p), c = BL_COLOR[p.color];
+  if (!r) return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/search.page?q=${encodeURIComponent(`${p.type} ${p.size}`)}" title="Référence inconnue : chercher sur BrickLink">réf. ? 🔎</a>`;
+  return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(r)}${c ? `#T=S&C=${c}` : ''}" title="Voir et acheter sur BrickLink">réf. ${esc(r)}</a>`;
+}
 const FLAT = new Set(['Tile', 'Round Tile', 'Axle', 'Bar']);
 const colorName = (c) => COLORS[c]?.[0] ?? c;
 const colorHex = (c) => COLORS[c]?.[1] ?? '#777';
@@ -151,7 +178,7 @@ function swatch(p) { return `<span class="swatch ${FLAT.has(p.type) ? 'flat' : '
 function partRow(p, extra = '') {
   return `<div class="part">${swatch(p)}
     <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine : vérifiez sur la page">⚠︎</span>' : ''}
-      <small>${esc(colorName(p.color))}</small></div>${extra || `<span class="qty">×${p.qty}</span>`}</div>`;
+      <small>${esc(colorName(p.color))} · ${refLink(p)}</small></div>${extra || `<span class="qty">×${p.qty}</span>`}</div>`;
 }
 
 /* ---------- Vue : bibliothèque ---------- */
@@ -455,6 +482,9 @@ async function viewParts(id) {
             </div></div>
           <label class="inline">Jusqu'à l'étape <input type="number" id="upto" min="1" max="${maxStep}" value="${st.upto}"></label>
           <label class="inline"><input type="checkbox" id="hideDone" ${st.hideDone ? 'checked' : ''}> Masquer les pièces complètes</label>
+          <div class="buy"><div class="muted" style="margin-bottom:6px">Acheter les pièces</div>
+            <button class="btn small primary" id="blxml">🛒 Liste BrickLink</button>
+            <div class="muted small">Copie les pièces <b>manquantes</b> (format XML) puis ouvre BrickLink : collez-la dans « Upload » de la Wanted List, puis « Buy All ».${list.some((p) => !partRef(p)) ? ` ${list.filter((p) => !partRef(p)).length} référence(s) sans numéro, à chercher à la main (réf. ?).` : ''}</div></div>
           ${unsure ? `<div class="unsure">⚠︎ ${unsure} référence(s) relevée(s) avec incertitude depuis les photos : vérifiez sur la page de l'étape.</div>` : ''}
           <button class="btn small ghost" id="reset">Remettre le tri à zéro</button>
         </div>
@@ -469,7 +499,7 @@ async function viewParts(id) {
               const steps = [...new Set(p.steps)];
               return `<div class="part ${f >= p.qty ? 'done' : ''}" data-k="${esc(k)}" data-q="${p.qty}">${swatch(p)}
                 <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine">⚠︎</span>' : ''}
-                <small>${esc(colorName(p.color))} · étape${steps.length > 1 ? 's' : ''} ${steps.slice(0, 6).join(', ')}${steps.length > 6 ? '…' : ''}</small></div>
+                <small>${esc(colorName(p.color))} · ${refLink(p)} · étape${steps.length > 1 ? 's' : ''} ${steps.slice(0, 6).join(', ')}${steps.length > 6 ? '…' : ''}</small></div>
                 <div class="tally"><button data-d="-1" aria-label="Moins">−</button><span class="val">${f} / ${p.qty}</span><button data-d="1" aria-label="Plus">+</button></div></div>`;
             }).join('')}</div></section>`;
         }).join('')}</div>
@@ -480,7 +510,18 @@ async function viewParts(id) {
     $('#hideDone').onchange = (e) => { st.hideDone = e.target.checked; draw(); };
     $('#reset').onclick = () => { if (confirm('Remettre tous les compteurs à zéro ?')) { foundAll[id] = {}; Object.keys(found).forEach((k) => delete found[k]); save(); draw(); } };
     $('#csv').onclick = () => downloadCSV(set, list);
+    $('#blxml').onclick = async () => {
+      const items = list.map((p) => ({ p, q: p.qty - Math.min(p.qty, found[partKey(p)] ?? 0) })).filter((x) => x.q > 0 && partRef(x.p));
+      if (!items.length) return toast('Rien à acheter : toutes les pièces référencées sont trouvées');
+      const xml = '<INVENTORY>\n' + items.map(({ p, q }) => `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${partRef(p)}</ITEMID>${BL_COLOR[p.color] ? `<COLOR>${BL_COLOR[p.color]}</COLOR>` : ''}<MINQTY>${q}</MINQTY></ITEM>`).join('\n') + '\n</INVENTORY>';
+      let copied = false;
+      try { await navigator.clipboard.writeText(xml); copied = true; } catch {}
+      if (!copied) download(new Blob([xml], { type: 'application/xml' }), `${slug(set.title)}-bricklink.xml`);
+      toast(copied ? `✓ ${items.length} références copiées : collez-les dans BrickLink` : 'Fichier XML téléchargé : importez-le dans BrickLink', 4000);
+      open('https://www.bricklink.com/v2/wanted/upload.page', '_blank', 'noopener');
+    };
     $('#groups').onclick = (e) => {
+      if (e.target.closest('a')) return;
       const b = e.target.closest('.tally button'); const row = e.target.closest('.part[data-k]');
       if (!row) return;
       const k = row.dataset.k, q = +row.dataset.q;
@@ -494,8 +535,8 @@ async function viewParts(id) {
 const sizeNum = (s) => (s || '').split(/x|L/).filter(Boolean).reduce((a, n) => a * (+n || 1), 1);
 
 function downloadCSV(set, list) {
-  const rows = [['Quantité', 'Type', 'Dimensions', 'Couleur', 'Étapes']];
-  for (const p of list) rows.push([p.qty, typeName(p.type), p.size, colorName(p.color), [...new Set(p.steps)].join(' ')]);
+  const rows = [['Quantité', 'Type', 'Dimensions', 'Couleur', 'Réf. BrickLink', 'Couleur BrickLink', 'Étapes']];
+  for (const p of list) rows.push([p.qty, typeName(p.type), p.size, colorName(p.color), partRef(p) ?? '', BL_COLOR[p.color] ?? '', [...new Set(p.steps)].join(' ')]);
   const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
   download(new Blob(['\ufeff' + csv], { type: 'text/csv' }), `${slug(set.title)}-pieces.csv`);
 }
