@@ -395,7 +395,7 @@ async function view3D(id, stepArg) {
     </div>`;
 
   viewer3d?.destroy();
-  viewer3d = V.mountViewer($('#c3d'), model);
+  viewer3d = V.mountViewer($('#c3d'), model, { steps });
   const total = countPieces(set);
 
   const showIntro = () => {

@@ -5,7 +5,17 @@ import * as L from './lego3d.js';
 
 export { L };
 
-export function mountViewer(canvas, model) {
+export function mountViewer(canvas, model, { steps } = {}) {
+  if (!steps?.length) steps = L.stepList(model);
+  const first = Math.min(...steps), last = Math.max(...steps);
+  const phases = new Map(); // étape -> { box, first, last } de sa phase de montage
+  const phaseOf = (step) => {
+    if (!phases.has(step)) {
+      const ph = L.phaseBox(model, step, first, last);
+      for (let s = ph.first; s <= ph.last; s++) phases.set(s, ph);
+    }
+    return phases.get(step);
+  };
   const ctx = L.createRenderer(canvas);
   ctx.renderer.setClearColor(0x000000, 0);
   const controls = new OrbitControls(ctx.camera, canvas);
@@ -54,7 +64,8 @@ export function mountViewer(canvas, model) {
     if (resetCam) {
       userMoved = false;
       const narrow = ctx.camera.aspect < 0.9;
-      const center = L.frame(ctx, current.group, v, { fill: narrow ? 0.72 : 0.8 });
+      // cadrer sur l'ensemble terminé de la phase en cours, pas seulement sur les pièces déjà posées
+      const center = L.frame(ctx, current.group, v, { fill: narrow ? 0.72 : 0.8, box: phaseOf(current.step).box });
       controls.target.copy(center);
     }
     controls.update();
@@ -66,9 +77,9 @@ export function mountViewer(canvas, model) {
     L.setContent(ctx, group);
     const prev = current;
     current = { step, group };
-    // conserver l'angle choisi par l'utilisateur si la vue de l'étape ne change pas
-    const sameView = prev && JSON.stringify(L.viewFor(model, prev.step)) === JSON.stringify(L.viewFor(model, step));
-    if (!(keepCamera && sameView)) frameView(true);
+    // conserver l'angle choisi par l'utilisateur tant qu'on reste dans la même phase de montage
+    const samePhase = prev && L.phaseKey(model, prev.step) === L.phaseKey(model, step);
+    if (!(keepCamera && samePhase)) frameView(true);
     else { controls.update(); dirty = true; }
     if (animate) {
       const objs = [];

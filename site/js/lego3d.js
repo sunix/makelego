@@ -262,13 +262,18 @@ function activeSub(model, step) {
 // Groupes : une pièce peut porter "group": "G" (sous-ensemble construit à part, déjà placé dans le repère final).
 // model.groups = { G: { attach: N } } : avant l'étape N, si l'étape courante ajoute des pièces de G,
 // seul G est affiché ; sinon G est masqué (pas encore rattaché).
-export function visibleParts(model, step) {
-  const sub = activeSub(model, step);
+// Groupe détaché en cours de construction à cette étape (ou undefined)
+function currentGroup(model, step) {
   const groups = model.groups || {};
   // dernière étape ≤ step qui ajoute des pièces (une étape sans pièce garde le sous-ensemble en cours)
   const last = model.parts.reduce((m, p) => (p.step <= step && p.step > m ? p.step : m), -Infinity);
-  const cur = model.parts.filter((p) => p.step === last);
-  const curGroup = cur.find((p) => p.group && groups[p.group] && step < groups[p.group].attach)?.group;
+  return model.parts.find((p) => p.step === last && p.group && groups[p.group] && step < groups[p.group].attach)?.group;
+}
+
+export function visibleParts(model, step) {
+  const sub = activeSub(model, step);
+  const groups = model.groups || {};
+  const curGroup = currentGroup(model, step);
   return model.parts.filter((p) => {
     if (p.step > step) return false;
     if (sub && p.sub !== sub) return false;
@@ -304,6 +309,23 @@ export function stepGroup(model, step, { highlight = true } = {}) {
 
 export function newParts(model, step) { return model.parts.filter((p) => p.step === step); }
 
+// Phase de montage : suite d'étapes qui montrent le même ensemble (sous-modèle, groupe détaché) sous la même vue.
+export function phaseKey(model, step) {
+  return JSON.stringify([activeSub(model, step), currentGroup(model, step) ?? null, viewFor(model, step)]);
+}
+
+// Boîte englobante de toute la phase de l'étape (étapes consécutives de même phaseKey, entre first et last) :
+// cadrer dessus montre dès le début de la phase la taille finale de l'ensemble, sans dézoomer en cours de route.
+export function phaseBox(model, step, first, last) {
+  const key = phaseKey(model, step);
+  let a = step, b = step;
+  while (a > first && phaseKey(model, a - 1) === key) a--;
+  while (b < last && phaseKey(model, b + 1) === key) b++;
+  const box = new THREE.Box3();
+  for (let s = a; s <= b; s++) box.union(new THREE.Box3().setFromObject(stepGroup(model, s, { highlight: false })));
+  return { box, first: a, last: b };
+}
+
 /* ---------- Rendu ---------- */
 export function viewFor(model, step) {
   const sub = activeSub(model, step);
@@ -325,8 +347,8 @@ export function createRenderer(canvas, { preserve = false } = {}) {
 }
 
 // Place la caméra : az = angle autour de l'axe vertical (0 = vue de face depuis +z), el = élévation
-export function frame(ctx, obj, view, { fill = 0.86 } = {}) {
-  const box = new THREE.Box3().setFromObject(obj);
+export function frame(ctx, obj, view, { fill = 0.86, box: fixed = null } = {}) {
+  const box = fixed ? fixed.clone() : new THREE.Box3().setFromObject(obj);
   if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1, 1));
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   const az = (view.az * Math.PI) / 180, el = (view.el * Math.PI) / 180;
