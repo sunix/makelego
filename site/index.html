@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MakeLego · Instructions de montage</title>
-<meta name="description" content="Instructions de montage LEGO hors-ligne, avec liste des pièces.">
+<title>MakeLego · Building instructions</title>
+<meta name="description" content="Offline LEGO building instructions, with the parts list.">
 <meta name="theme-color" content="#16161a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -15,12 +15,13 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#/" aria-label="Bibliothèque">
+  <a class="brand" href="#/" aria-label="Library">
     <img src="icons/icon.svg" alt="" width="28" height="28"><span>MakeLego</span>
   </a>
   <nav id="crumbs" class="crumbs"></nav>
   <div class="topbar-actions">
-    <button id="installBtn" class="btn ghost" hidden>Installer</button>
+    <button id="langBtn" class="btn ghost small" lang="fr">FR</button>
+    <button id="installBtn" class="btn ghost" hidden>Install</button>
   </div>
 </header>
 <main id="app" tabindex="-1"></main>
@@ -28,19 +29,19 @@
 
 <dialog id="importDialog">
   <form method="dialog" id="importForm">
-    <h2>Ajouter des instructions</h2>
-    <label>Titre
-      <input name="title" required placeholder="Ex. Vaisseau spatial 6929">
+    <h2>Add instructions</h2>
+    <label class="l-title">Title
+      <input name="title" required placeholder="E.g. Spaceship 6929">
     </label>
-    <label>Fichier(s)
+    <label class="l-files">File(s)
       <input name="files" type="file" accept="application/pdf,image/*,.json" multiple required>
     </label>
-    <p class="hint">Un PDF, plusieurs images (une par page), ou un export <code>.json</code> MakeLego.
-      Tout est stocké localement dans ce navigateur, et reste disponible hors-ligne.</p>
+    <p class="hint">A PDF, several images (one per page), or a MakeLego <code>.json</code> export.
+      Everything is stored locally in this browser and stays available offline.</p>
     <div class="progress" hidden><div class="bar"></div><span class="label"></span></div>
     <menu>
-      <button value="cancel" class="btn ghost" formnovalidate>Annuler</button>
-      <button value="ok" class="btn primary" id="importGo">Importer</button>
+      <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="btn primary" id="importGo">Import</button>
     </menu>
   </form>
 </dialog>

@@ -25,7 +25,8 @@ export function mountViewer(canvas, model) {
   ro.observe(canvas);
   let userMoved = false;
   controls.addEventListener('change', () => { dirty = true; });
-  controls.addEventListener('start', () => { userMoved = true; });
+  controls.addEventListener('start', () => { userMoved = true; controls.autoRotate = false; });
+  controls.autoRotateSpeed = 1.5;
 
   function loop(t) {
     raf = requestAnimationFrame(loop);
@@ -95,6 +96,7 @@ export function mountViewer(canvas, model) {
   return {
     show,
     resetView: () => frameView(true),
+    spin(on) { controls.autoRotate = !!on; dirty = true; },
     destroy() { cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); ctx.renderer.dispose(); },
   };
 }

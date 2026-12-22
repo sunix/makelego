@@ -4,6 +4,10 @@
 
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
+/* ---------- Langue : anglais par défaut, français en option ---------- */
+const LANG = (() => { try { return JSON.parse(localStorage.getItem('ml:lang')) || 'en'; } catch { return 'en'; } })();
+const T = (en, fr) => (LANG === 'fr' ? fr : en);
+document.documentElement.lang = LANG;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Vocabulaire ---------- */
@@ -37,6 +41,7 @@ const TYPES = {
   'Wedge Plate': 'Plaque biseautée', 'Jumper Plate': 'Plaque jumper', 'Technic Brick': 'Brique Technic',
   'Axle': 'Axe', 'Bar': 'Barre', 'Other': 'Autre',
 };
+const TYPES_EN = { 'Stepped Plate': 'Inverted Curved Slope' };
 /* Références LEGO (numéros BrickLink, souvent identiques au design ID LEGO) */
 const BL_PART = {
   'Brick|1x1': '3005', 'Brick|1x2': '3004', 'Brick|1x3': '3622', 'Brick|1x4': '3010', 'Brick|1x6': '3009', 'Brick|1x8': '3008',
@@ -61,13 +66,13 @@ const BL_COLOR = {
 const partRef = (p) => p.ref ?? BL_PART[`${p.type}|${p.size}`] ?? null;
 function refLink(p) {
   const r = partRef(p), c = BL_COLOR[p.color];
-  if (!r) return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/search.page?q=${encodeURIComponent(`${p.type} ${p.size}`)}" title="Référence inconnue : chercher sur BrickLink">réf. ? 🔎</a>`;
-  return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(r)}${c ? `#T=S&C=${c}` : ''}" title="Voir et acheter sur BrickLink">réf. ${esc(r)}</a>`;
+  if (!r) return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/search.page?q=${encodeURIComponent(`${p.type} ${p.size}`)}" title="${T('Unknown reference: search on BrickLink', 'Référence inconnue : chercher sur BrickLink')}">${T('ref.', 'réf.')} ? 🔎</a>`;
+  return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(r)}${c ? `#T=S&C=${c}` : ''}" title="${T('View and buy on BrickLink', 'Voir et acheter sur BrickLink')}">${T('ref.', 'réf.')} ${esc(r)}</a>`;
 }
 const FLAT = new Set(['Tile', 'Round Tile', 'Axle', 'Bar']);
-const colorName = (c) => COLORS[c]?.[0] ?? c;
+const colorName = (c) => (LANG === 'fr' ? COLORS[c]?.[0] ?? c : c);
 const colorHex = (c) => COLORS[c]?.[1] ?? '#777';
-const typeName = (t) => TYPES[t] ?? t;
+const typeName = (t) => (LANG === 'fr' ? TYPES[t] ?? t : TYPES_EN[t] ?? t);
 const partKey = (p) => `${p.type}|${p.size}|${p.color}`;
 const partLabel = (p) => `${typeName(p.type)}${p.size ? ' ' + p.size : ''}`;
 
@@ -179,7 +184,7 @@ let V3 = null; // module viewer3d, chargé à la demande
 function partIcon(p) {
   const mid = V3?.L.modelId(p.type, p.size);
   if (!mid) return swatch(p);
-  return `<img class="pthumb" src="${V3.partThumb(mid, p.color)}" alt="" data-mid="${esc(mid)}" data-type="${esc(p.type)}" data-size="${esc(p.size)}" data-color="${esc(p.color)}" title="Voir en 3D">`;
+  return `<img class="pthumb" src="${V3.partThumb(mid, p.color)}" alt="" data-mid="${esc(mid)}" data-type="${esc(p.type)}" data-size="${esc(p.size)}" data-color="${esc(p.color)}" title="${T('View in 3D', 'Voir en 3D')}">`;
 }
 async function loadV3() { V3 ??= await import('./js/viewer3d.js'); return V3; }
 async function showPart3D(p) {
@@ -187,8 +192,8 @@ async function showPart3D(p) {
   const mid = V.L.modelId(p.type, p.size); if (!mid) return;
   const d = document.createElement('dialog'); d.className = 'part3d';
   d.innerHTML = `<div class="p3head"><div><b>${esc(partLabel(p))}</b><div class="muted">${esc(colorName(p.color))} · ${refLink(p)}</div></div>
-    <button class="btn small ghost" value="close" aria-label="Fermer">✕</button></div>
-    <canvas></canvas><p class="hint">Faites glisser pour tourner, pincez ou molette pour zoomer.</p>`;
+    <button class="btn small ghost" value="close" aria-label="${T('Close', 'Fermer')}">✕</button></div>
+    <canvas></canvas><p class="hint">${T('Drag to rotate, pinch or scroll to zoom.', 'Faites glisser pour tourner, pincez ou molette pour zoomer.')}</p>`;
   document.body.append(d);
   const v = V.mountPart(d.querySelector('canvas'), mid, p.color);
   d.querySelector('button').onclick = () => d.close();
@@ -199,13 +204,13 @@ async function showPart3D(p) {
 function swatch(p) { return `<span class="swatch ${FLAT.has(p.type) ? 'flat' : ''}" style="background:${colorHex(p.color)}" title="${esc(colorName(p.color))}"></span>`; }
 function partRow(p, extra = '') {
   return `<div class="part">${partIcon(p)}
-    <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine : vérifiez sur la page">⚠︎</span>' : ''}
+    <div class="name">${esc(partLabel(p))}${p.unsure ? ` <span class="unsure" title="${T('Uncertain reading: check on the page', 'Lecture incertaine : vérifiez sur la page')}">⚠︎</span>` : ''}
       <small>${esc(colorName(p.color))} · ${refLink(p)}</small></div>${extra || `<span class="qty">×${p.qty}</span>`}</div>`;
 }
 
 /* ---------- Vue : bibliothèque ---------- */
 async function viewLibrary() {
-  crumbs('<b>Bibliothèque</b>');
+  crumbs(`<b>${T('Library', 'Bibliothèque')}</b>`);
   const items = await listSets();
   const progress = store.get('progress', {});
   const cards = await Promise.all(items.map(async (it) => {
@@ -213,12 +218,12 @@ async function viewLibrary() {
     if (it.builtin) {
       const s = await loadSet(it.id).catch(() => null);
       pages = s?.pages.length ?? 0;
-      meta = s ? `${countPieces(s)} pièces · ${stepCount(s)} étapes` : '';
+      meta = s ? `${countPieces(s)} ${T('pieces', 'pièces')} · ${stepCount(s)} ${T('steps', 'étapes')}` : '';
     } else {
       cover = it.coverKey ? await blobUrl(it.coverKey) : '';
       pages = it.pageCount;
       const n = Object.values(it.steps || {}).flat().reduce((a, p) => a + p.qty, 0);
-      meta = `${pages} pages${n ? ` · ${n} pièces` : ''}`;
+      meta = `${pages} pages${n ? ` · ${n} ${T('pieces', 'pièces')}` : ''}`;
     }
     let pct = pages ? Math.round(((progress[it.id] ?? 0) / Math.max(1, pages - 1)) * 100) : 0;
     if (it.builtin) {
@@ -226,14 +231,14 @@ async function viewLibrary() {
       if (s?.model) { const st = stepNumbers(s); const cur = store.get('progress3d', {})[it.id]; pct = cur ? Math.round((st.indexOf(cur) / Math.max(1, st.length - 1)) * 100) : 0; }
     }
     return `<a class="card" href="#/set/${encodeURIComponent(it.id)}">
-      <div class="cover" style="background-image:url('${esc(cover)}')">${it.builtin ? '' : '<span class="badge">Importé</span>'}</div>
+      <div class="cover" style="background-image:url('${esc(cover)}')">${it.builtin ? '' : `<span class="badge">${T('Imported', 'Importé')}</span>`}</div>
       <div class="body"><div class="title">${esc(it.title)}</div><div class="meta">${meta}</div>
       <div class="bar"><i style="width:${pct}%"></i></div></div></a>`;
   }));
   app.innerHTML = `
-    <div class="toolbar"><div><h1>Mes instructions</h1><div class="muted">Touchez une notice pour la suivre étape par étape.</div></div></div>
+    <div class="toolbar"><div><h1>${T('My instructions', 'Mes instructions')}</h1><div class="muted">${T('Tap a set to follow it step by step.', 'Touchez une notice pour la suivre étape par étape.')}</div></div></div>
     <div class="grid">${cards.join('')}
-      <button class="card add" id="addSet"><span class="plus">+</span>Ajouter des instructions<small>PDF, images ou export .json</small></button>
+      <button class="card add" id="addSet"><span class="plus">+</span>${T('Add instructions', 'Ajouter des instructions')}<small>${T('PDF, images or .json export', 'PDF, images ou export .json')}</small></button>
     </div>`;
   $('#addSet').onclick = openImport;
 }
@@ -241,26 +246,26 @@ async function viewLibrary() {
 /* ---------- Vue : lecteur ---------- */
 async function viewSet(id, pageArg) {
   const set = await loadSet(id);
-  if (!set) { app.innerHTML = '<div class="empty">Notice introuvable.</div>'; return; }
+  if (!set) { app.innerHTML = `<div class="empty">${T('Instructions not found.', 'Notice introuvable.')}</div>`; return; }
   const progress = store.get('progress', {});
   let page = pageArg != null ? +pageArg : (progress[id] ?? firstStepPage(set));
   page = Math.min(Math.max(0, page), set.pages.length - 1);
-  crumbs(`<a href="#/">Bibliothèque</a> › <b>${esc(set.title)}</b>`);
+  crumbs(`<a href="#/">${T('Library', 'Bibliothèque')}</a> › <b>${esc(set.title)}</b>`);
 
   app.innerHTML = `
     <div class="toolbar">
-      ${set.model ? `<a class="btn primary" href="#/set/${encodeURIComponent(id)}">🧊 Instructions 3D</a>` : ''}
-      <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 Liste des pièces</a>
-      <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ Éditer les pièces</a>
+      ${set.model ? `<a class="btn primary" href="#/set/${encodeURIComponent(id)}">🧊 ${T('3D instructions', 'Instructions 3D')}</a>` : ''}
+      <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 ${T('Parts list', 'Liste des pièces')}</a>
+      <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ ${T('Edit parts', 'Éditer les pièces')}</a>
       <span class="spacer"></span>
-      <label class="inline">Aller à l'étape <input type="number" id="gotoStep" min="1" placeholder="n°"></label>
-      ${set.builtin ? '<button class="btn ghost" id="offline">⤓ Hors-ligne</button>' : ''}
+      <label class="inline">${T('Go to step', "Aller à l'étape")} <input type="number" id="gotoStep" min="1" placeholder="#"></label>
+      ${set.builtin ? `<button class="btn ghost" id="offline">⤓ ${T('Offline', 'Hors-ligne')}</button>` : ''}
     </div>
     <div class="viewer">
       <div class="stage" id="stage">
-        <button class="navbtn prev" id="prev" aria-label="Page précédente">‹</button>
+        <button class="navbtn prev" id="prev" aria-label="${T('Previous page', 'Page précédente')}">‹</button>
         <div class="imgwrap" id="imgwrap"><img class="page" id="pageImg" alt=""></div>
-        <button class="navbtn next" id="next" aria-label="Page suivante">›</button>
+        <button class="navbtn next" id="next" aria-label="${T('Next page', 'Page suivante')}">›</button>
         <div class="footer">
           <input type="range" id="slider" min="0" max="${set.pages.length - 1}" aria-label="Page">
           <span class="pageno" id="pageno"></span>
@@ -268,7 +273,7 @@ async function viewSet(id, pageArg) {
         <div class="thumbs" id="thumbs">${set.pages.map((p, i) => `<button data-i="${i}" aria-label="Page ${i + 1}"><img loading="lazy" src="${esc(p.thumb)}" alt=""></button>`).join('')}</div>
       </div>
       <aside class="side">
-        <div class="head"><h2 id="sideTitle">Pièces de cette page</h2><div class="muted" id="sideSub"></div></div>
+        <div class="head"><h2 id="sideTitle">${T('Parts on this page', 'Pièces de cette page')}</h2><div class="muted" id="sideSub"></div></div>
         <div class="content" id="sideContent"></div>
       </aside>
     </div>`;
@@ -298,7 +303,7 @@ async function viewSet(id, pageArg) {
   img.onclick = () => { if (img.dataset.swiped) delete img.dataset.swiped; else stage.classList.toggle('zoom'); };
   $('#gotoStep').onchange = (e) => {
     const n = +e.target.value; const i = set.pages.findIndex((p) => p.steps?.includes(n));
-    if (i >= 0) show(i); else toast(`Étape ${n} introuvable`);
+    if (i >= 0) show(i); else toast(T(`Step ${n} not found`, `Étape ${n} introuvable`));
     e.target.value = '';
   };
   $('#offline') && ($('#offline').onclick = () => makeOffline(set));
@@ -325,19 +330,19 @@ function renderSide(set, p) {
   const steps = p.steps ?? [];
   const sub = $('#sideSub'), c = $('#sideContent');
   if (!steps.length) {
-    $('#sideTitle').textContent = 'Pièces de cette page';
+    $('#sideTitle').textContent = T('Parts on this page', 'Pièces de cette page');
     sub.textContent = '';
     const t = countPieces(set);
-    c.innerHTML = `<div class="empty">Pas d'étape sur cette page.${t ? `<br><br>La notice compte <b>${t}</b> pièces au total.<br><br><a class="btn small" href="#/set/${encodeURIComponent(set.id)}/parts">Voir la liste</a>` : ''}</div>`;
+    c.innerHTML = `<div class="empty">${T('No step on this page.', "Pas d'étape sur cette page.")}${t ? `<br><br>${T(`This set has <b>${t}</b> pieces in total.`, `La notice compte <b>${t}</b> pièces au total.`)}<br><br><a class="btn small" href="#/set/${encodeURIComponent(set.id)}/parts">${T('See the list', 'Voir la liste')}</a>` : ''}</div>`;
     return;
   }
-  $('#sideTitle').textContent = steps.length > 1 ? `Étapes ${steps[0]}–${steps[steps.length - 1]}` : `Étape ${steps[0]}`;
+  $('#sideTitle').textContent = steps.length > 1 ? `${T('Steps', 'Étapes')} ${steps[0]}–${steps[steps.length - 1]}` : `${T('Step', 'Étape')} ${steps[0]}`;
   const last = Math.max(...steps), total = countPieces(set);
   const used = totals(set, last).reduce((a, x) => a + x.qty, 0);
-  sub.textContent = total ? `${used} / ${total} pièces posées après cette page` : '';
+  sub.textContent = total ? T(`${used} / ${total} pieces placed after this page`, `${used} / ${total} pièces posées après cette page`) : '';
   c.innerHTML = steps.map((n) => {
     const parts = set.steps[n] ?? [];
-    return `<div class="stepblock"><h3><span class="stepnum">${n}</span>${parts.length ? `${parts.reduce((a, x) => a + x.qty, 0)} pièce(s)` : '<span class="muted">aucune nouvelle pièce</span>'}</h3>
+    return `<div class="stepblock"><h3><span class="stepnum">${n}</span>${parts.length ? `${parts.reduce((a, x) => a + x.qty, 0)} ${T('piece(s)', 'pièce(s)')}` : `<span class="muted">${T('no new piece', 'aucune nouvelle pièce')}</span>`}</h3>
       ${parts.map((x) => partRow(x)).join('')}</div>`;
   }).join('');
 }
@@ -348,35 +353,38 @@ function stepNumbers(set) { return Object.keys(set.steps).map(Number).sort((a, b
 
 async function view3D(id, stepArg) {
   const set = await loadSet(id);
-  if (!set) { app.innerHTML = '<div class="empty">Notice introuvable.</div>'; return; }
-  crumbs(`<a href="#/">Bibliothèque</a> › <b>${esc(set.title)}</b>`);
-  app.innerHTML = '<div class="empty">Chargement du modèle 3D…</div>';
+  if (!set) { app.innerHTML = `<div class="empty">${T('Instructions not found.', 'Notice introuvable.')}</div>`; return; }
+  crumbs(`<a href="#/">${T('Library', 'Bibliothèque')}</a> › <b>${esc(set.title)}</b>`);
+  app.innerHTML = `<div class="empty">${T('Loading the 3D model…', 'Chargement du modèle 3D…')}</div>`;
   const V = await import('./js/viewer3d.js');
   const model = await V.L.loadModel(set.model);
   if (!document.body.contains(app)) return;
   const steps = stepNumbers(set);
   const prog = store.get('progress3d', {});
-  let idx = Math.max(0, steps.indexOf(stepArg != null ? +stepArg : (prog[id] ?? steps[0])));
+  // sans numéro d'étape (#/set/id ou #/set/id/s/) : présentation du modèle fini + bouton Démarrer
+  let intro = stepArg == null || stepArg === '';
+  let idx = intro ? steps.length - 1 : Math.max(0, steps.indexOf(+stepArg));
 
   app.innerHTML = `
     <div class="toolbar">
-      <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 Liste des pièces</a>
-      ${set.pages?.length ? `<a class="btn ghost" href="#/set/${encodeURIComponent(id)}/scan">📄 Livret d'origine</a>` : ''}
+      <a class="btn" href="#/set/${encodeURIComponent(id)}/parts">🧱 ${T('Parts list', 'Liste des pièces')}</a>
+      ${set.pages?.length ? `<a class="btn ghost" href="#/set/${encodeURIComponent(id)}/scan">📄 ${T('Original booklet', "Livret d'origine")}</a>` : ''}
       <span class="spacer"></span>
-      <label class="inline">Aller à l'étape <input type="number" id="gotoStep" min="1" max="${steps.at(-1)}" placeholder="n°"></label>
+      <label class="inline">${T('Go to step', "Aller à l'étape")} <input type="number" id="gotoStep" min="1" max="${steps.at(-1)}" placeholder="#"></label>
     </div>
     <div class="viewer">
       <div class="stage stage3d" id="stage">
-        <div class="canvwrap"><canvas id="c3d" aria-label="Vue 3D de l'étape"></canvas></div>
+        <div class="canvwrap"><canvas id="c3d" aria-label="${T('3D view of the step', "Vue 3D de l'étape")}"></canvas></div>
         <div class="callout" id="callout"></div>
         <div class="stagetools">
-          <button class="btn small" id="resetView" title="Recentrer la vue">⟲ Vue</button>
+          <button class="btn small" id="resetView" title="${T('Reset the view', 'Recentrer la vue')}">⟲ ${T('View', 'Vue')}</button>
         </div>
-        <button class="navbtn prev" id="prev" aria-label="Étape précédente">‹</button>
-        <button class="navbtn next" id="next" aria-label="Étape suivante">›</button>
-        <div class="hint3d">Glisser pour tourner · molette / pincer pour zoomer</div>
+        <button class="navbtn prev" id="prev" aria-label="${T('Previous step', 'Étape précédente')}">‹</button>
+        <button class="navbtn next" id="next" aria-label="${T('Next step', 'Étape suivante')}">›</button>
+        <button class="btn primary big startover" id="startOver">▶ ${T('Start', 'Démarrer')}</button>
+        <div class="hint3d">${T('Drag to rotate · scroll / pinch to zoom', 'Glisser pour tourner · molette / pincer pour zoomer')}</div>
         <div class="footer">
-          <input type="range" id="slider" min="0" max="${steps.length - 1}" aria-label="Étape">
+          <input type="range" id="slider" min="0" max="${steps.length - 1}" aria-label="${T('Step', 'Étape')}">
           <span class="pageno" id="pageno"></span>
         </div>
       </div>
@@ -390,7 +398,32 @@ async function view3D(id, stepArg) {
   viewer3d = V.mountViewer($('#c3d'), model);
   const total = countPieces(set);
 
+  const showIntro = () => {
+    viewer3d.show(steps.at(-1)); viewer3d.spin(true);
+    $('#stage').classList.add('intro');
+    $('#callout').innerHTML = '';
+    $('#prev').disabled = true; $('#next').disabled = false;
+    $('#pageno').textContent = T('Overview', 'Aperçu');
+    $('#sideTitle').textContent = set.title;
+    $('#sideSub').textContent = set.subtitle ?? '';
+    const saved = prog[id], si = steps.indexOf(saved);
+    $('#sideContent').innerHTML = `<div class="intro-box">
+      <p class="muted">${T(`${total} pieces · ${steps.at(-1)} steps`, `${total} pièces · ${steps.at(-1)} étapes`)}</p>
+      <button class="btn primary big" id="startBtn">▶ ${T('Start', 'Démarrer')}</button>
+      ${si > 0 ? `<button class="btn" id="resumeBtn">${T(`Resume at step ${saved}`, `Reprendre à l'étape ${saved}`)}</button>` : ''}
+      <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/parts">🧱 ${T('Parts list', 'Liste des pièces')}</a></div>`;
+    $('#startBtn').onclick = () => start(0);
+    $('#resumeBtn') && ($('#resumeBtn').onclick = () => start(si));
+  };
+  const start = (i) => {
+    intro = false;
+    viewer3d.spin(false);
+    $('#stage').classList.remove('intro');
+    history.pushState(null, '', `#/set/${encodeURIComponent(id)}/s/${steps[i]}`);
+    show(i);
+  };
   const show = (i, animate = false) => {
+    if (intro) return start(Math.min(Math.max(0, i), steps.length - 1));
     idx = Math.min(Math.max(0, i), steps.length - 1);
     const n = steps[idx];
     viewer3d.show(n, { animate, keepCamera: animate });
@@ -401,53 +434,55 @@ async function view3D(id, stepArg) {
       return `<figure title="${esc(partLabel(p))} · ${esc(colorName(p.color))}">${img}<figcaption>${p.qty}x</figcaption></figure>`;
     }).join('')}</div>` : ''}`;
     $('#slider').value = idx;
-    $('#pageno').textContent = `Étape ${n} / ${steps.at(-1)}`;
+    $('#pageno').textContent = `${T('Step', 'Étape')} ${n} / ${steps.at(-1)}`;
     $('#prev').disabled = idx === 0; $('#next').disabled = idx === steps.length - 1;
-    $('#sideTitle').textContent = `Étape ${n}`;
+    $('#sideTitle').textContent = `${T('Step', 'Étape')} ${n}`;
     const used = totals(set, n).reduce((a, x) => a + x.qty, 0);
-    $('#sideSub').textContent = `${used} / ${total} pièces posées`;
-    const note = model.notes?.[n];
+    $('#sideSub').textContent = T(`${used} / ${total} pieces placed`, `${used} / ${total} pièces posées`);
+    let note = model.notes?.[n];
+    if (note && typeof note === 'object') note = note[LANG] ?? note.en;
     $('#sideContent').innerHTML = (note ? `<p class="note">${esc(note)}</p>` : '') + (parts.length
       ? `<div class="stepblock">${parts.map((x) => partRow(x)).join('')}</div>`
-      : note || n === steps.at(-1) ? '' : '<div class="empty">Pas de nouvelle pièce : retournez ou assemblez le modèle comme montré.</div>')
-      + (n === steps.at(-1) ? '<div class="empty">🎉 Modèle terminé !</div>' : '');
+      : note || n === steps.at(-1) ? '' : `<div class="empty">${T('No new piece: turn or assemble the model as shown.', 'Pas de nouvelle pièce : retournez ou assemblez le modèle comme montré.')}</div>`)
+      + (n === steps.at(-1) ? `<div class="empty">🎉 ${T('Model complete!', 'Modèle terminé !')}</div>` : '');
     const pr = store.get('progress3d', {}); pr[id] = n; store.set('progress3d', pr);
     history.replaceState(null, '', `#/set/${encodeURIComponent(id)}/s/${n}`);
   };
   $('#prev').onclick = () => show(idx - 1);
-  $('#next').onclick = () => show(idx + 1, true);
+  $('#next').onclick = () => (intro ? start(0) : show(idx + 1, true));
   $('#slider').oninput = (e) => show(+e.target.value);
   $('#resetView').onclick = () => viewer3d.resetView();
+  $('#startOver').onclick = () => start(0);
   $('#gotoStep').onchange = (e) => {
     const i = steps.indexOf(+e.target.value);
-    if (i >= 0) show(i); else toast(`Étape ${e.target.value} introuvable`);
+    if (i >= 0) show(i); else toast(T(`Step ${e.target.value} not found`, `Étape ${e.target.value} introuvable`));
     e.target.value = '';
   };
   keyHandler = (e) => {
     if (e.target.matches('input,select,textarea')) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(idx + 1, true); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); intro ? start(0) : show(idx + 1, true); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); if (!intro) show(idx - 1); }
   };
-  show(idx);
+  if (intro) showIntro(); else show(idx);
 }
 
 async function makeOffline(set) {
-  if (!('caches' in window)) return toast('Cache non disponible dans ce navigateur');
+  if (!('caches' in window)) return toast(T('Cache not available in this browser', 'Cache non disponible dans ce navigateur'));
   const c = await caches.open('ml-data-v1');
   let n = 0;
   const urls = set.pages.flatMap((p) => [p.img, p.thumb]);
   for (const u of urls) {
     if (!(await c.match(u))) { try { await c.add(u); } catch {} }
-    n++; if (n % 10 === 0) toast(`Téléchargement… ${Math.round((n / urls.length) * 100)} %`);
+    n++; if (n % 10 === 0) toast(`${T('Downloading…', 'Téléchargement…')} ${Math.round((n / urls.length) * 100)} %`);
   }
-  toast('✓ Notice disponible hors-ligne');
+  toast(T('✓ Instructions available offline', '✓ Notice disponible hors-ligne'));
 }
 
 /* ---------- Vue : liste des pièces ---------- */
 async function viewParts(id) {
   const set = await loadSet(id);
-  if (!set) { app.innerHTML = '<div class="empty">Notice introuvable.</div>'; return; }
-  crumbs(`<a href="#/">Bibliothèque</a> › <a href="#/set/${encodeURIComponent(id)}">${esc(set.title)}</a> › <b>Pièces</b>`);
+  if (!set) { app.innerHTML = `<div class="empty">${T('Instructions not found.', 'Notice introuvable.')}</div>`; return; }
+  crumbs(`<a href="#/">${T('Library', 'Bibliothèque')}</a> › <a href="#/set/${encodeURIComponent(id)}">${esc(set.title)}</a> › <b>${T('Parts', 'Pièces')}</b>`);
   const maxStep = Math.max(0, ...Object.keys(set.steps).map(Number));
   const st = { group: store.get('partsGroup', 'color'), upto: maxStep, hideDone: false };
   const foundAll = store.get('found', {});
@@ -455,8 +490,8 @@ async function viewParts(id) {
   const save = () => store.set('found', foundAll);
 
   if (!maxStep) {
-    app.innerHTML = `<div class="empty">Aucune pièce renseignée pour cette notice.<br><br>
-      <a class="btn primary" href="#/set/${encodeURIComponent(id)}/edit">Saisir la liste des pièces</a></div>`;
+    app.innerHTML = `<div class="empty">${T('No parts entered for these instructions.', 'Aucune pièce renseignée pour cette notice.')}<br><br>
+      <a class="btn primary" href="#/set/${encodeURIComponent(id)}/edit">${T('Enter the parts list', 'Saisir la liste des pièces')}</a></div>`;
     return;
   }
 
@@ -479,51 +514,51 @@ async function viewParts(id) {
       groups = [...m.entries()].map(([t, ps]) => ({ title: esc(typeName(t)), parts: ps }));
     } else {
       groups = Object.keys(set.steps).map(Number).filter((n) => n <= st.upto && set.steps[n].length).sort((a, b) => a - b)
-        .map((n) => ({ title: `<span class="stepnum">${n}</span> Étape ${n}`, parts: set.steps[n], step: n }));
+        .map((n) => ({ title: `<span class="stepnum">${n}</span> ${T('Step', 'Étape')} ${n}`, parts: set.steps[n], step: n }));
     }
     const sortParts = (ps) => [...ps].sort((a, b) => a.type.localeCompare(b.type) || sizeNum(a.size) - sizeNum(b.size) || a.color.localeCompare(b.color));
 
     app.innerHTML = `
       <div class="toolbar">
-        <div><h1>Liste des pièces</h1><div class="muted">${esc(set.title)}</div></div>
+        <div><h1>${T('Parts list', 'Liste des pièces')}</h1><div class="muted">${esc(set.title)}</div></div>
         <span class="spacer"></span>
         <a class="btn" href="#/set/${encodeURIComponent(id)}">📖 Instructions</a>
-        <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ Corriger</a>
+        <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ ${T('Edit', 'Corriger')}</a>
         <button class="btn ghost" id="csv">⤓ CSV</button>
         <button class="btn ghost" id="blxml2">⤓ BrickLink</button>
       </div>
       <div class="parts-layout">
         <div class="summary">
-          <div><div class="bigstat">${need}</div><div class="muted">pièces · ${refs} références</div></div>
+          <div><div class="bigstat">${need}</div><div class="muted">${T('pieces', 'pièces')} · ${refs} ${T('references', 'références')}</div></div>
           <div><div class="meter"><i style="width:${need ? (got / need) * 100 : 0}%"></i></div>
-            <div class="muted" style="margin-top:6px">${got} / ${need} trouvées · ${refsDone}/${refs} réf.</div></div>
-          <div><div class="muted" style="margin-bottom:6px">Grouper par</div>
+            <div class="muted" style="margin-top:6px">${got} / ${need} ${T('found', 'trouvées')} · ${refsDone}/${refs} ${T('ref.', 'réf.')}</div></div>
+          <div><div class="muted" style="margin-bottom:6px">${T('Group by', 'Grouper par')}</div>
             <div class="seg" id="seg">
-              <button data-g="color" class="${st.group === 'color' ? 'on' : ''}">Couleur</button>
+              <button data-g="color" class="${st.group === 'color' ? 'on' : ''}">${T('Color', 'Couleur')}</button>
               <button data-g="type" class="${st.group === 'type' ? 'on' : ''}">Type</button>
-              <button data-g="step" class="${st.group === 'step' ? 'on' : ''}">Étape</button>
+              <button data-g="step" class="${st.group === 'step' ? 'on' : ''}">${T('Step', 'Étape')}</button>
             </div></div>
-          <label class="inline">Jusqu'à l'étape <input type="number" id="upto" min="1" max="${maxStep}" value="${st.upto}"></label>
-          <label class="inline"><input type="checkbox" id="hideDone" ${st.hideDone ? 'checked' : ''}> Masquer les pièces complètes</label>
-          <div class="buy"><div class="muted" style="margin-bottom:6px">Acheter les pièces</div>
-            <button class="btn small primary" id="blxml">🛒 Liste BrickLink</button>
-            <div class="muted small">Fichier des pièces <b>manquantes</b> (.bsx), à importer dans une Wanted List BrickLink.${list.some((p) => !partRef(p)) ? ` ${list.filter((p) => !partRef(p)).length} référence(s) sans numéro, à chercher à la main (réf. ?).` : ''}</div></div>
-          ${unsure ? `<div class="unsure">⚠︎ ${unsure} référence(s) relevée(s) avec incertitude depuis les photos : vérifiez sur la page de l'étape.</div>` : ''}
-          <button class="btn small ghost" id="reset">Remettre le tri à zéro</button>
+          <label class="inline">${T('Up to step', "Jusqu'à l'étape")} <input type="number" id="upto" min="1" max="${maxStep}" value="${st.upto}"></label>
+          <label class="inline"><input type="checkbox" id="hideDone" ${st.hideDone ? 'checked' : ''}> ${T('Hide completed parts', 'Masquer les pièces complètes')}</label>
+          <div class="buy"><div class="muted" style="margin-bottom:6px">${T('Buy the parts', 'Acheter les pièces')}</div>
+            <button class="btn small primary" id="blxml">🛒 ${T('BrickLink list', 'Liste BrickLink')}</button>
+            <div class="muted small">${T('File of the <b>missing</b> parts (.bsx), to import into a BrickLink Wanted List.', 'Fichier des pièces <b>manquantes</b> (.bsx), à importer dans une Wanted List BrickLink.')}${list.some((p) => !partRef(p)) ? ` ${list.filter((p) => !partRef(p)).length} ${T('reference(s) without a number, to look up by hand (ref. ?).', 'référence(s) sans numéro, à chercher à la main (réf. ?).')}` : ''}</div></div>
+          ${unsure ? `<div class="unsure">⚠︎ ${unsure} ${T('reference(s) read with uncertainty from the photos: check on the step page.', "référence(s) relevée(s) avec incertitude depuis les photos : vérifiez sur la page de l'étape.")}</div>` : ''}
+          <button class="btn small ghost" id="reset">${T('Reset counters', 'Remettre le tri à zéro')}</button>
         </div>
         <div id="groups">${groups.map((g) => {
           const ps = (st.group === 'step' ? g.parts : sortParts(g.parts)).filter((p) => !(st.hideDone && st.group !== 'step' && (found[partKey(p)] ?? 0) >= p.qty));
           if (!ps.length) return '';
           return `<section class="group"><h2>${g.title}<span class="count">${g.parts.reduce((a, p) => a + p.qty, 0)} pcs</span>
-            ${g.step ? `<a class="btn small ghost" href="#/set/${encodeURIComponent(id)}/step/${g.step}">voir</a>` : ''}</h2>
+            ${g.step ? `<a class="btn small ghost" href="#/set/${encodeURIComponent(id)}/step/${g.step}">${T('view', 'voir')}</a>` : ''}</h2>
             <div class="rows">${ps.map((p) => {
               if (st.group === 'step') return partRow(p);
               const k = partKey(p), f = Math.min(found[k] ?? 0, p.qty);
               const steps = [...new Set(p.steps)];
               return `<div class="part ${f >= p.qty ? 'done' : ''}" data-k="${esc(k)}" data-q="${p.qty}">${partIcon(p)}
-                <div class="name">${esc(partLabel(p))}${p.unsure ? ' <span class="unsure" title="Lecture incertaine">⚠︎</span>' : ''}
-                <small>${esc(colorName(p.color))} · ${refLink(p)} · étape${steps.length > 1 ? 's' : ''} ${steps.slice(0, 6).join(', ')}${steps.length > 6 ? '…' : ''}</small></div>
-                <div class="tally"><button data-d="-1" aria-label="Moins">−</button><span class="val">${f} / ${p.qty}</span><button data-d="1" aria-label="Plus">+</button></div></div>`;
+                <div class="name">${esc(partLabel(p))}${p.unsure ? ` <span class="unsure" title="${T('Uncertain reading', 'Lecture incertaine')}">⚠︎</span>` : ''}
+                <small>${esc(colorName(p.color))} · ${refLink(p)} · ${T('step', 'étape')}${steps.length > 1 ? 's' : ''} ${steps.slice(0, 6).join(', ')}${steps.length > 6 ? '…' : ''}</small></div>
+                <div class="tally"><button data-d="-1" aria-label="${T('Less', 'Moins')}">−</button><span class="val">${f} / ${p.qty}</span><button data-d="1" aria-label="${T('More', 'Plus')}">+</button></div></div>`;
             }).join('')}</div></section>`;
         }).join('')}</div>
       </div>`;
@@ -531,12 +566,12 @@ async function viewParts(id) {
     $('#seg').onclick = (e) => { const b = e.target.closest('button'); if (b) { st.group = b.dataset.g; store.set('partsGroup', st.group); draw(); } };
     $('#upto').onchange = (e) => { st.upto = Math.min(maxStep, Math.max(1, +e.target.value || maxStep)); draw(); };
     $('#hideDone').onchange = (e) => { st.hideDone = e.target.checked; draw(); };
-    $('#reset').onclick = () => { if (confirm('Remettre tous les compteurs à zéro ?')) { foundAll[id] = {}; Object.keys(found).forEach((k) => delete found[k]); save(); draw(); } };
+    $('#reset').onclick = () => { if (confirm(T('Reset all counters to zero?', 'Remettre tous les compteurs à zéro ?'))) { foundAll[id] = {}; Object.keys(found).forEach((k) => delete found[k]); save(); draw(); } };
     $('#csv').onclick = () => downloadCSV(set, list);
     $('#blxml2').onclick = () => $('#blxml').click();
     $('#blxml').onclick = () => {
       const items = list.map((p) => ({ p, q: p.qty - Math.min(p.qty, found[partKey(p)] ?? 0) })).filter((x) => x.q > 0 && partRef(x.p));
-      if (!items.length) return toast('Rien à acheter : toutes les pièces référencées sont trouvées');
+      if (!items.length) return toast(T('Nothing to buy: all referenced parts are found', 'Rien à acheter : toutes les pièces référencées sont trouvées'));
       const xml = '<INVENTORY>\n' + items.map(({ p, q }) => `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${partRef(p)}</ITEMID>${BL_COLOR[p.color] ? `<COLOR>${BL_COLOR[p.color]}</COLOR>` : ''}<MINQTY>${q}</MINQTY></ITEM>`).join('\n') + '\n</INVENTORY>';
       const nb = items.reduce((t, x) => t + x.q, 0);
       const xe = (v) => esc(v);
@@ -545,26 +580,27 @@ async function viewParts(id) {
         (BL_COLOR[p.color] ? `   <ColorID>${BL_COLOR[p.color]}</ColorID>\n   <ColorName>${xe(p.color)}</ColorName>\n` : '') +
         `   <Qty>${q}</Qty>\n  </Item>`).join('\n') + '\n </Inventory>\n</BrickStoreXML>\n';
       const d = document.createElement('dialog'); d.className = 'blx';
-      d.innerHTML = `<h2 style="margin:0">🛒 Acheter sur BrickLink</h2>
-        <p class="hint">${nb} pièces manquantes, ${items.length} références (les pièces déjà cochées comme trouvées sont exclues).</p>
+      const UP = '<a href="https://www.bricklink.com/v2/wanted/upload.page" target="_blank" rel="noopener">BrickLink › Wanted List › Upload ↗</a>';
+      d.innerHTML = `<h2 style="margin:0">🛒 ${T('Buy on BrickLink', 'Acheter sur BrickLink')}</h2>
+        <p class="hint">${T(`${nb} missing pieces, ${items.length} references (parts already marked as found are excluded).`, `${nb} pièces manquantes, ${items.length} références (les pièces déjà cochées comme trouvées sont exclues).`)}</p>
         <ol class="blsteps">
-          <li>Téléchargez la liste : <button class="btn small primary" id="blbsx">⤓ Fichier .bsx</button></li>
-          <li>Ouvrez <a href="https://www.bricklink.com/v2/wanted/upload.page" target="_blank" rel="noopener">BrickLink › Wanted List › Upload ↗</a>, connectez-vous (compte LEGO) et importez le fichier <b>.bsx</b> (format BrickStore, accepté avec .ldr, .lxf et .io).</li>
-          <li>Vérifiez les pièces proposées puis validez l'import.</li>
-          <li>Ajoutez-les à une nouvelle Wanted List (par ex. « ${esc(set.title)} »).</li>
-          <li>Ouvrez cette Wanted List et cliquez <b>Buy All</b> : BrickLink propose les vendeurs qui ont le plus de pièces.</li>
+          <li>${T('Download the list:', 'Téléchargez la liste :')} <button class="btn small primary" id="blbsx">⤓ ${T('.bsx file', 'Fichier .bsx')}</button></li>
+          <li>${T(`Open ${UP}, sign in (LEGO account) and import the <b>.bsx</b> file (BrickStore format, accepted along with .ldr, .lxf and .io).`, `Ouvrez ${UP}, connectez-vous (compte LEGO) et importez le fichier <b>.bsx</b> (format BrickStore, accepté avec .ldr, .lxf et .io).`)}</li>
+          <li>${T('Check the suggested parts, then confirm the import.', "Vérifiez les pièces proposées puis validez l'import.")}</li>
+          <li>${T(`Add them to a new Wanted List (e.g. “${esc(set.title)}”).`, `Ajoutez-les à une nouvelle Wanted List (par ex. « ${esc(set.title)} »).`)}</li>
+          <li>${T('Open that Wanted List and click <b>Buy All</b>: BrickLink suggests the sellers that have the most parts.', 'Ouvrez cette Wanted List et cliquez <b>Buy All</b> : BrickLink propose les vendeurs qui ont le plus de pièces.')}</li>
         </ol>
-        <details><summary class="muted">Autre méthode : XML à coller (ancienne page BrickLink)</summary>
-          <p class="hint">Sur <a href="https://www.bricklink.com/wantedXML.asp" target="_blank" rel="noopener">wantedXML.asp ↗</a>, collez ce XML : <button class="btn small" id="blcp">📋 Copier le XML</button> <button class="btn small ghost" id="bldl">⤓ .xml</button></p>
+        <details><summary class="muted">${T('Other method: XML to paste (old BrickLink page)', 'Autre méthode : XML à coller (ancienne page BrickLink)')}</summary>
+          <p class="hint">${T('On', 'Sur')} <a href="https://www.bricklink.com/wantedXML.asp" target="_blank" rel="noopener">wantedXML.asp ↗</a>, ${T('paste this XML:', 'collez ce XML :')} <button class="btn small" id="blcp">📋 ${T('Copy the XML', 'Copier le XML')}</button> <button class="btn small ghost" id="bldl">⤓ .xml</button></p>
           <textarea readonly rows="6" spellcheck="false">${esc(xml)}</textarea></details>
-        <menu><button class="btn" id="blclose">Fermer</button></menu>`;
+        <menu><button class="btn" id="blclose">${T('Close', 'Fermer')}</button></menu>`;
       document.body.append(d);
       const ta = d.querySelector('textarea');
-      d.querySelector('#blbsx').onclick = () => { download(new Blob([bsx], { type: 'application/xml' }), `${slug(set.title)}.bsx`); toast('Fichier .bsx téléchargé'); };
-      d.querySelector('#bldl').onclick = () => { download(new Blob([xml], { type: 'application/xml' }), `${slug(set.title)}-bricklink.xml`); toast('Fichier XML téléchargé'); };
+      d.querySelector('#blbsx').onclick = () => { download(new Blob([bsx], { type: 'application/xml' }), `${slug(set.title)}.bsx`); toast(T('.bsx file downloaded', 'Fichier .bsx téléchargé')); };
+      d.querySelector('#bldl').onclick = () => { download(new Blob([xml], { type: 'application/xml' }), `${slug(set.title)}-bricklink.xml`); toast(T('XML file downloaded', 'Fichier XML téléchargé')); };
       d.querySelector('#blcp').onclick = async () => {
-        try { await navigator.clipboard.writeText(xml); toast('✓ XML copié'); }
-        catch { ta.focus(); ta.select(); document.execCommand?.('copy'); toast('XML sélectionné : copiez-le'); }
+        try { await navigator.clipboard.writeText(xml); toast(T('✓ XML copied', '✓ XML copié')); }
+        catch { ta.focus(); ta.select(); document.execCommand?.('copy'); toast(T('XML selected: copy it', 'XML sélectionné : copiez-le')); }
       };
       ta.onfocus = () => ta.select();
       d.querySelector('#blclose').onclick = () => d.close();
@@ -589,45 +625,45 @@ async function viewParts(id) {
 const sizeNum = (s) => (s || '').split(/x|L/).filter(Boolean).reduce((a, n) => a * (+n || 1), 1);
 
 function downloadCSV(set, list) {
-  const rows = [['Quantité', 'Type', 'Dimensions', 'Couleur', 'Réf. BrickLink', 'Couleur BrickLink', 'Étapes']];
+  const rows = [T(['Quantity', 'Type', 'Size', 'Color', 'BrickLink ref.', 'BrickLink color', 'Steps'], ['Quantité', 'Type', 'Dimensions', 'Couleur', 'Réf. BrickLink', 'Couleur BrickLink', 'Étapes'])];
   for (const p of list) rows.push([p.qty, typeName(p.type), p.size, colorName(p.color), partRef(p) ?? '', BL_COLOR[p.color] ?? '', [...new Set(p.steps)].join(' ')]);
   const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
-  download(new Blob(['\ufeff' + csv], { type: 'text/csv' }), `${slug(set.title)}-pieces.csv`);
+  download(new Blob(['\ufeff' + csv], { type: 'text/csv' }), `${slug(set.title)}-${T('parts', 'pieces')}.csv`);
 }
 function download(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'notice';
+const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'instructions';
 
 /* ---------- Vue : éditeur ---------- */
 async function viewEdit(id) {
   const set = await loadSet(id);
-  if (!set) { app.innerHTML = '<div class="empty">Notice introuvable.</div>'; return; }
-  crumbs(`<a href="#/">Bibliothèque</a> › <a href="#/set/${encodeURIComponent(id)}">${esc(set.title)}</a> › <b>Édition</b>`);
+  if (!set) { app.innerHTML = `<div class="empty">${T('Instructions not found.', 'Notice introuvable.')}</div>`; return; }
+  crumbs(`<a href="#/">${T('Library', 'Bibliothèque')}</a> › <a href="#/set/${encodeURIComponent(id)}">${esc(set.title)}</a> › <b>${T('Editing', 'Édition')}</b>`);
   // Copie de travail : par page, liste d'étapes {n, parts}
   const work = set.pages.map((p) => (p.steps ?? []).map((n) => ({ n, parts: structuredClone(set.steps[n] ?? []) })));
   let title = set.title;
 
-  const typeOpts = Object.keys(TYPES).map((t) => `<option value="${t}">${esc(TYPES[t])}</option>`).join('');
-  const colorOpts = Object.keys(COLORS).map((c) => `<option value="${c}">${esc(COLORS[c][0])}</option>`).join('');
+  const typeOpts = Object.keys(TYPES).map((t) => `<option value="${t}">${esc(typeName(t))}</option>`).join('');
+  const colorOpts = Object.keys(COLORS).map((c) => `<option value="${c}">${esc(colorName(c))}</option>`).join('');
   const sel = (opts, v, known) => `<select>${known[v] ? '' : `<option value="${esc(v)}">${esc(v)}</option>`}${opts.replace(`value="${v}"`, `value="${v}" selected`)}</select>`;
 
   const draw = () => {
     const next = Math.max(0, ...work.flat().map((s) => s.n)) + 1;
     app.innerHTML = `
       <div class="toolbar">
-        <div><h1>Éditer la notice</h1><div class="muted">Associez les étapes à chaque page et listez leurs pièces.</div></div>
+        <div><h1>${T('Edit the instructions', 'Éditer la notice')}</h1><div class="muted">${T('Link steps to each page and list their parts.', 'Associez les étapes à chaque page et listez leurs pièces.')}</div></div>
         <span class="spacer"></span>
-        <button class="btn primary" id="save">Enregistrer</button>
-        <a class="btn ghost" href="#/set/${encodeURIComponent(id)}">Annuler</a>
+        <button class="btn primary" id="save">${T('Save', 'Enregistrer')}</button>
+        <a class="btn ghost" href="#/set/${encodeURIComponent(id)}">${T('Cancel', 'Annuler')}</a>
       </div>
       <div class="toolbar">
-        ${set.builtin ? '' : `<label class="inline">Titre <input id="title" value="${esc(title)}" style="min-width:260px"></label>`}
+        ${set.builtin ? '' : `<label class="inline">${T('Title', 'Titre')} <input id="title" value="${esc(title)}" style="min-width:260px"></label>`}
         <span class="spacer"></span>
-        <button class="btn small ghost" id="export">⤓ Exporter (.json)</button>
-        ${set.builtin && set.overridden ? '<button class="btn small ghost danger" id="revert">Restaurer la liste d\'origine</button>' : ''}
-        ${set.builtin ? '' : '<button class="btn small ghost danger" id="del">Supprimer la notice</button>'}
+        <button class="btn small ghost" id="export">⤓ ${T('Export (.json)', 'Exporter (.json)')}</button>
+        ${set.builtin && set.overridden ? `<button class="btn small ghost danger" id="revert">${T('Restore the original list', "Restaurer la liste d'origine")}</button>` : ''}
+        ${set.builtin ? '' : `<button class="btn small ghost danger" id="del">${T('Delete the instructions', 'Supprimer la notice')}</button>`}
       </div>
       <div id="pages">${set.pages.map((p, i) => `
         <div class="edpage" data-p="${i}">
@@ -635,21 +671,21 @@ async function viewEdit(id) {
           <div>
             ${work[i].map((s, j) => `
               <div class="edstep" data-s="${j}">
-                <div class="sh"><span class="muted">Étape</span><input type="number" class="sn" min="1" value="${s.n}">
+                <div class="sh"><span class="muted">${T('Step', 'Étape')}</span><input type="number" class="sn" min="1" value="${s.n}">
                   <span class="spacer" style="flex:1"></span>
-                  <button class="btn small ghost danger" data-act="delstep">Retirer l'étape</button></div>
+                  <button class="btn small ghost danger" data-act="delstep">${T('Remove step', "Retirer l'étape")}</button></div>
                 ${s.parts.map((x, k) => `
                   <div class="edrow" data-k="${k}">
                     ${sel(typeOpts, x.type, TYPES)}
                     <input type="text" value="${esc(x.size)}" placeholder="2x4" data-f="size">
                     ${sel(colorOpts, x.color, COLORS)}
                     <input type="number" min="1" value="${x.qty}" data-f="qty">
-                    <button class="iconbtn ${x.unsure ? 'on' : ''}" data-act="unsure" title="Marquer incertain">⚠︎</button>
-                    <button class="iconbtn" data-act="delpart" title="Supprimer">✕</button>
+                    <button class="iconbtn ${x.unsure ? 'on' : ''}" data-act="unsure" title="${T('Mark as uncertain', 'Marquer incertain')}">⚠︎</button>
+                    <button class="iconbtn" data-act="delpart" title="${T('Delete', 'Supprimer')}">✕</button>
                   </div>`).join('')}
-                <button class="btn small ghost" data-act="addpart">+ Pièce</button>
+                <button class="btn small ghost" data-act="addpart">+ ${T('Part', 'Pièce')}</button>
               </div>`).join('')}
-            <button class="btn small" data-act="addstep" data-next="${next}">+ Étape</button>
+            <button class="btn small" data-act="addstep" data-next="${next}">+ ${T('Step', 'Étape')}</button>
           </div>
         </div>`).join('')}</div>`;
 
@@ -669,7 +705,7 @@ async function viewEdit(id) {
     };
     $('#save').onclick = async () => { collect(); await saveEdit(set, work, title); };
     $('#export').onclick = () => { collect(); exportSet(set, work, title); };
-    $('#revert') && ($('#revert').onclick = async () => { if (confirm('Supprimer vos corrections et revenir à la liste d\'origine ?')) { await idbDel('overrides', id); cache.delete(id); toast('Liste d\'origine restaurée'); location.hash = `#/set/${encodeURIComponent(id)}/parts`; } });
+    $('#revert') && ($('#revert').onclick = async () => { if (confirm(T('Delete your corrections and go back to the original list?', "Supprimer vos corrections et revenir à la liste d'origine ?"))) { await idbDel('overrides', id); cache.delete(id); toast(T('Original list restored', "Liste d'origine restaurée")); location.hash = `#/set/${encodeURIComponent(id)}/parts`; } });
     $('#del') && ($('#del').onclick = () => deleteSet(set));
   };
   const collect = () => {
@@ -695,7 +731,7 @@ function workToData(work) {
   const steps = {}; const pageSteps = work.map((ss) => ss.map((s) => s.n));
   const seen = new Set();
   for (const ss of work) for (const s of ss) {
-    if (seen.has(s.n)) throw new Error(`L'étape ${s.n} apparaît plusieurs fois`);
+    if (seen.has(s.n)) throw new Error(T(`Step ${s.n} appears more than once`, `L'étape ${s.n} apparaît plusieurs fois`));
     seen.add(s.n); steps[s.n] = s.parts.filter((p) => p.type && p.qty > 0);
   }
   return { steps, pageSteps };
@@ -712,24 +748,24 @@ async function saveEdit(set, work, title) {
     await idbPut('sets', u);
   }
   cache.delete(set.id);
-  toast('✓ Enregistré');
+  toast(T('✓ Saved', '✓ Enregistré'));
   location.hash = `#/set/${encodeURIComponent(set.id)}/parts`;
 }
 
 async function deleteSet(set) {
-  if (!confirm(`Supprimer « ${set.title} » de ce navigateur ?`)) return;
+  if (!confirm(T(`Delete “${set.title}” from this browser?`, `Supprimer « ${set.title} » de ce navigateur ?`))) return;
   for (const p of set.pages) { await idbDel('blobs', p.imgKey); await idbDel('blobs', p.thumbKey); }
   await idbDel('sets', set.id);
   cache.delete(set.id);
   const pr = store.get('progress', {}); delete pr[set.id]; store.set('progress', pr);
-  toast('Notice supprimée');
+  toast(T('Instructions deleted', 'Notice supprimée'));
   location.hash = '#/';
 }
 
 async function exportSet(set, work, title) {
   let d;
   try { d = workToData(work); } catch (e) { return toast(e.message, 3500); }
-  toast('Préparation de l\'export…');
+  toast(T('Preparing the export…', "Préparation de l'export…"));
   const toData = async (url) => {
     const b = await (await fetch(url)).blob();
     return new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
@@ -761,10 +797,10 @@ function openImport() {
     try {
       const id = await importFiles(form.title.value.trim(), files, setP);
       dlg.close();
-      toast('✓ Notice importée — ajoutez maintenant ses pièces');
+      toast(T('✓ Instructions imported — now add their parts', '✓ Notice importée — ajoutez maintenant ses pièces'));
       location.hash = `#/set/${encodeURIComponent(id)}`;
     } catch (err) {
-      console.error(err); toast('Import impossible : ' + err.message, 4000); $('#importGo').disabled = false; prog.hidden = true;
+      console.error(err); toast(T('Import failed: ', 'Import impossible : ') + err.message, 4000); $('#importGo').disabled = false; prog.hidden = true;
     }
   };
   dlg.showModal();
@@ -785,7 +821,7 @@ async function importFiles(title, files, progress) {
 
   for (const j of jsons) {
     const data = JSON.parse(await j.text());
-    if (data.format !== 'makelego/1') throw new Error('fichier .json non reconnu');
+    if (data.format !== 'makelego/1') throw new Error(T('unrecognized .json file', 'fichier .json non reconnu'));
     for (let i = 0; i < data.pages.length; i++) {
       progress(i / data.pages.length, `Page ${i + 1} / ${data.pages.length}`);
       const p = data.pages[i];
@@ -819,8 +855,8 @@ async function importFiles(title, files, progress) {
     cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
     await addPage(await canvasBlob(cv, 0.82), await canvasBlob(scaleCanvas(cv, 240), 0.7));
   }
-  if (!pages.length) throw new Error('aucune page trouvée');
-  progress(1, 'Enregistrement…');
+  if (!pages.length) throw new Error(T('no page found', 'aucune page trouvée'));
+  progress(1, T('Saving…', 'Enregistrement…'));
   await idbPut('sets', { id, title, created: Date.now(), pages, steps });
   if (navigator.storage?.persist) navigator.storage.persist();
   return id;
@@ -855,7 +891,7 @@ async function route() {
     await viewLibrary();
   } catch (e) {
     console.error(e);
-    app.innerHTML = `<div class="empty">Erreur : ${esc(e.message)}</div>`;
+    app.innerHTML = `<div class="empty">${T('Error: ', 'Erreur : ')}${esc(e.message)}</div>`;
   } finally {
     if (!/^#\/set\/[^/]+(\/p\/\d+)?$/.test(location.hash)) scrollTo(0, 0);
   }
@@ -863,6 +899,27 @@ async function route() {
 // (le lecteur met à jour l'URL via replaceState, qui ne déclenche pas hashchange)
 addEventListener('hashchange', route);
 route();
+
+/* ---------- Langue de l'interface statique ---------- */
+{
+  const b = $('#langBtn');
+  b.textContent = LANG === 'fr' ? 'EN' : 'FR';
+  b.title = T('Passer en français', 'Switch to English');
+  b.onclick = () => { store.set('lang', LANG === 'fr' ? 'en' : 'fr'); location.reload(); };
+  if (LANG === 'fr') {
+    document.title = 'MakeLego · Instructions de montage';
+    $('.brand').setAttribute('aria-label', 'Bibliothèque');
+    $('#installBtn').textContent = 'Installer';
+    const f = $('#importForm');
+    f.querySelector('h2').textContent = 'Ajouter des instructions';
+    f.querySelector('.l-title').firstChild.textContent = 'Titre ';
+    f.title.placeholder = 'Ex. Vaisseau spatial 6929';
+    f.querySelector('.l-files').firstChild.textContent = 'Fichier(s) ';
+    f.querySelector('.hint').innerHTML = 'Un PDF, plusieurs images (une par page), ou un export <code>.json</code> MakeLego. Tout est stocké localement dans ce navigateur, et reste disponible hors-ligne.';
+    f.querySelector('[value=cancel]').textContent = 'Annuler';
+    $('#importGo').textContent = 'Importer';
+  }
+}
 
 /* ---------- PWA ---------- */
 if ('serviceWorker' in navigator) {

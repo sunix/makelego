@@ -70,11 +70,29 @@
   }
  },
  "notes": {
-  "23": "La première moitié du bord est terminée. Mettez-la de côté.",
-  "53": "Assemblez les deux moitiés du bord : emboîtez-les comme montré pour former l'anneau.",
-  "114": "Retournez le socle sous le chapeau : enfilez l'axe dans la brique ronde située sous le chapeau.",
-  "116": "Collez les autocollants : 1 (logo) sur la face avant du socle, 2 sur le côté gauche.",
-  "113": "Le chapeau est terminé.",
-  "115": "Le Red Hat Fedora est assemblé."
+  "23": {
+   "en": "The first half of the brim is done. Set it aside.",
+   "fr": "La première moitié du bord est terminée. Mettez-la de côté."
+  },
+  "53": {
+   "en": "Join the two halves of the brim: fit them together as shown to form the ring.",
+   "fr": "Assemblez les deux moitiés du bord : emboîtez-les comme montré pour former l'anneau."
+  },
+  "114": {
+   "en": "Turn the stand under the hat: slide the axle into the round brick under the hat.",
+   "fr": "Retournez le socle sous le chapeau : enfilez l'axe dans la brique ronde située sous le chapeau."
+  },
+  "116": {
+   "en": "Apply the stickers: 1 (logo) on the front of the stand, 2 on the left side.",
+   "fr": "Collez les autocollants : 1 (logo) sur la face avant du socle, 2 sur le côté gauche."
+  },
+  "113": {
+   "en": "The hat is done.",
+   "fr": "Le chapeau est terminé."
+  },
+  "115": {
+   "en": "The Red Hat Fedora is assembled.",
+   "fr": "Le Red Hat Fedora est assemblé."
+  }
  }
 }
