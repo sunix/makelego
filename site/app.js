@@ -490,7 +490,7 @@ async function viewParts(id) {
         <a class="btn" href="#/set/${encodeURIComponent(id)}">📖 Instructions</a>
         <a class="btn ghost" href="#/set/${encodeURIComponent(id)}/edit">✏️ Corriger</a>
         <button class="btn ghost" id="csv">⤓ CSV</button>
-        <button class="btn ghost" id="blxml2">⤓ XML BrickLink</button>
+        <button class="btn ghost" id="blxml2">⤓ BrickLink</button>
       </div>
       <div class="parts-layout">
         <div class="summary">
@@ -507,7 +507,7 @@ async function viewParts(id) {
           <label class="inline"><input type="checkbox" id="hideDone" ${st.hideDone ? 'checked' : ''}> Masquer les pièces complètes</label>
           <div class="buy"><div class="muted" style="margin-bottom:6px">Acheter les pièces</div>
             <button class="btn small primary" id="blxml">🛒 Liste BrickLink</button>
-            <div class="muted small">Fichier XML des pièces <b>manquantes</b>, à importer dans une Wanted List BrickLink.${list.some((p) => !partRef(p)) ? ` ${list.filter((p) => !partRef(p)).length} référence(s) sans numéro, à chercher à la main (réf. ?).` : ''}</div></div>
+            <div class="muted small">Fichier des pièces <b>manquantes</b> (.bsx), à importer dans une Wanted List BrickLink.${list.some((p) => !partRef(p)) ? ` ${list.filter((p) => !partRef(p)).length} référence(s) sans numéro, à chercher à la main (réf. ?).` : ''}</div></div>
           ${unsure ? `<div class="unsure">⚠︎ ${unsure} référence(s) relevée(s) avec incertitude depuis les photos : vérifiez sur la page de l'étape.</div>` : ''}
           <button class="btn small ghost" id="reset">Remettre le tri à zéro</button>
         </div>
@@ -539,20 +539,28 @@ async function viewParts(id) {
       if (!items.length) return toast('Rien à acheter : toutes les pièces référencées sont trouvées');
       const xml = '<INVENTORY>\n' + items.map(({ p, q }) => `  <ITEM><ITEMTYPE>P</ITEMTYPE><ITEMID>${partRef(p)}</ITEMID>${BL_COLOR[p.color] ? `<COLOR>${BL_COLOR[p.color]}</COLOR>` : ''}<MINQTY>${q}</MINQTY></ITEM>`).join('\n') + '\n</INVENTORY>';
       const nb = items.reduce((t, x) => t + x.q, 0);
+      const xe = (v) => esc(v);
+      const bsx = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE BrickStoreXML>\n<BrickStoreXML>\n <Inventory>\n' + items.map(({ p, q }) =>
+        `  <Item>\n   <ItemID>${xe(partRef(p))}</ItemID>\n   <ItemTypeID>P</ItemTypeID>\n   <ItemName>${xe(partLabel(p))}</ItemName>\n` +
+        (BL_COLOR[p.color] ? `   <ColorID>${BL_COLOR[p.color]}</ColorID>\n   <ColorName>${xe(p.color)}</ColorName>\n` : '') +
+        `   <Qty>${q}</Qty>\n  </Item>`).join('\n') + '\n </Inventory>\n</BrickStoreXML>\n';
       const d = document.createElement('dialog'); d.className = 'blx';
       d.innerHTML = `<h2 style="margin:0">🛒 Acheter sur BrickLink</h2>
         <p class="hint">${nb} pièces manquantes, ${items.length} références (les pièces déjà cochées comme trouvées sont exclues).</p>
         <ol class="blsteps">
-          <li>Récupérez la liste : <button class="btn small primary" id="bldl">⤓ Télécharger le fichier XML</button> ou <button class="btn small" id="blcp">📋 Copier le XML</button></li>
-          <li>Ouvrez <a href="https://www.bricklink.com/v2/wanted/upload.page" target="_blank" rel="noopener">BrickLink › Wanted List › Upload ↗</a> et connectez-vous (compte LEGO).</li>
-          <li>Choisissez le fichier (« Upload BrickLink XML file ») ou collez le XML dans la zone de texte, puis <b>Proceed to verify items</b>.</li>
+          <li>Téléchargez la liste : <button class="btn small primary" id="blbsx">⤓ Fichier .bsx</button></li>
+          <li>Ouvrez <a href="https://www.bricklink.com/v2/wanted/upload.page" target="_blank" rel="noopener">BrickLink › Wanted List › Upload ↗</a>, connectez-vous (compte LEGO) et importez le fichier <b>.bsx</b> (format BrickStore, accepté avec .ldr, .lxf et .io).</li>
+          <li>Vérifiez les pièces proposées puis validez l'import.</li>
           <li>Ajoutez-les à une nouvelle Wanted List (par ex. « ${esc(set.title)} »).</li>
           <li>Ouvrez cette Wanted List et cliquez <b>Buy All</b> : BrickLink propose les vendeurs qui ont le plus de pièces.</li>
         </ol>
-        <textarea readonly rows="6" spellcheck="false">${esc(xml)}</textarea>
+        <details><summary class="muted">Autre méthode : XML à coller (ancienne page BrickLink)</summary>
+          <p class="hint">Sur <a href="https://www.bricklink.com/wantedXML.asp" target="_blank" rel="noopener">wantedXML.asp ↗</a>, collez ce XML : <button class="btn small" id="blcp">📋 Copier le XML</button> <button class="btn small ghost" id="bldl">⤓ .xml</button></p>
+          <textarea readonly rows="6" spellcheck="false">${esc(xml)}</textarea></details>
         <menu><button class="btn" id="blclose">Fermer</button></menu>`;
       document.body.append(d);
       const ta = d.querySelector('textarea');
+      d.querySelector('#blbsx').onclick = () => { download(new Blob([bsx], { type: 'application/xml' }), `${slug(set.title)}.bsx`); toast('Fichier .bsx téléchargé'); };
       d.querySelector('#bldl').onclick = () => { download(new Blob([xml], { type: 'application/xml' }), `${slug(set.title)}-bricklink.xml`); toast('Fichier XML téléchargé'); };
       d.querySelector('#blcp').onclick = async () => {
         try { await navigator.clipboard.writeText(xml); toast('✓ XML copié'); }
