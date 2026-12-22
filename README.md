@@ -23,4 +23,4 @@ There is no build step: the app is the static `site/` folder. Every push to `mai
 ## Contributing
 
 - [AGENTS.md](AGENTS.md): project layout, conventions and checks (for people and coding agents).
-- [tools/MODELING.md](tools/MODELING.md) (in French): the 3D model format and the tools to check it.
+- [tools/MODELING.md](tools/MODELING.md): the 3D model format and the tools to check it.

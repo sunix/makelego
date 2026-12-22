@@ -24,7 +24,7 @@ MakeLego is a static PWA: LEGO building instructions in 3D, with the parts list.
 | `site/vendor/` | Three.js 0.170 and pdf.js, copied as is. Do not modify |
 | `tools/` | Dev tools (Node and Python), not part of the published site |
 
-The 3D model format (axes, units, `pos`, `rot`, available parts) is described in [tools/MODELING.md](tools/MODELING.md), which is in French. Read it before touching any file in `model/`.
+The 3D model format (axes, units, `pos`, `rot`, available parts) is described in [tools/MODELING.md](tools/MODELING.md). Read it before touching any file in `model/`.
 
 ## Running locally
 
