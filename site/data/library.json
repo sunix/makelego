@@ -4,5 +4,11 @@
   "title": "Red Hat Fedora",
   "manifest": "data/redhat-fedora/set.json",
   "cover": "data/redhat-fedora/cover.png"
+ },
+ {
+  "id": "quarkus",
+  "title": "Quarkus",
+  "manifest": "data/quarkus/set.json",
+  "cover": "data/quarkus/cover.png"
  }
 ]

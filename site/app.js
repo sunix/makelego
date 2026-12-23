@@ -33,6 +33,7 @@ const COLORS = {
   'Trans-Red': ['Rouge transparent', 'rgba(220,30,30,.6)'],
   'Pearl Gold': ['Or', '#c49a3c'],
   'Flat Silver': ['Argent', '#8d949b'],
+  'Dark Azure': ['Azur foncé', '#078bc9'],
 };
 const TYPES = {
   'Brick': 'Brique', 'Plate': 'Plaque', 'Tile': 'Plaque lisse', 'Round Brick': 'Brique ronde',
@@ -40,6 +41,10 @@ const TYPES = {
   'Corner Brick': "Brique d'angle", 'Corner Plate': "Plaque d'angle", 'Slope': 'Pente', 'Inverted Slope': 'Pente inversée', 'Stepped Plate': 'Pente courbe inversée',
   'Wedge Plate': 'Plaque biseautée', 'Jumper Plate': 'Plaque jumper', 'Technic Brick': 'Brique Technic',
   'Axle': 'Axe', 'Bar': 'Barre', 'Other': 'Autre',
+  'Wedge Plate Left': 'Plaque biseautée gauche', 'Wedge Plate Right': 'Plaque biseautée droite',
+  'Quarter Round Tile': 'Plaque lisse quart de rond', 'Tile with Cutouts': 'Plaque lisse à découpes',
+  'Round Corner Plate': "Plaque d'angle arrondie", 'Round Corner Plate with Cutout': "Plaque d'angle arrondie évidée",
+  'Macaroni Tile': 'Plaque lisse macaroni', 'Bracket': 'Équerre', 'Curved Brick': 'Brique courbe',
 };
 const TYPES_EN = { 'Stepped Plate': 'Inverted Curved Slope' };
 /* Références LEGO (numéros BrickLink, souvent identiques au design ID LEGO) */
@@ -52,16 +57,20 @@ const BL_PART = {
   'Plate|2x8': '3034', 'Plate|2x10': '3832', 'Plate|2x12': '2445', 'Plate|2x16': '4282', 'Plate|4x4': '3031', 'Plate|4x6': '3032',
   'Plate|4x8': '3035', 'Plate|4x10': '3030', 'Plate|4x12': '3029', 'Plate|6x6': '3958', 'Plate|6x8': '3036', 'Plate|6x10': '3033',
   'Plate|6x12': '3028', 'Plate|8x8': '41539',
-  'Tile|1x1': '3070b', 'Tile|1x2': '3069b', 'Tile|1x4': '2431', 'Tile|2x2': '3068b',
+  'Tile|1x1': '3070', 'Tile|1x2': '3069', 'Tile|1x4': '2431', 'Tile|1x8': '4162', 'Tile|2x2': '3068', 'Tile|2x4': '87079',
   'Corner Brick|2x2': '2357', 'Stepped Plate|1x2': '24201', 'Corner Plate|2x2': '2420', 'Jumper Plate|1x2': '15573',
   'Round Brick|2x2': '3941', 'Round Brick|4x4': '87081', 'Round Plate|1x1': '4073', 'Round Plate|2x2': '4032',
   'Round Plate with hole|4x4': '60474', 'Round Tile|1x1': '98138', 'Round Tile|2x2': '14769',
+  'Wedge Plate|2x4': '51739', 'Wedge Plate Left|2x2': '24299', 'Wedge Plate Right|2x2': '24307',
+  'Wedge Plate Left|4x2': '65429', 'Wedge Plate Right|4x2': '65426', 'Quarter Round Tile|1x1': '25269',
+  'Tile with Cutouts|2x2': '3396', 'Round Corner Plate|3x3': '30357', 'Round Corner Plate with Cutout|3x3': '68568',
+  'Macaroni Tile|2x2': '27925', 'Bracket|1x1-1x2': '73825', 'Curved Brick|1x4': '6191',
   'Axle|3L': '4519', 'Axle|4L': '3705', 'Axle|5L': '32073', 'Axle|6L': '3706', 'Axle|8L': '3707', 'Axle|10L': '3737', 'Axle|12L': '3708',
 };
 const BL_COLOR = {
   'White': 1, 'Tan': 2, 'Yellow': 3, 'Orange': 4, 'Red': 5, 'Green': 6, 'Blue': 7, 'Black': 11, 'Trans-Clear': 12,
   'Trans-Black': 13, 'Trans-Red': 17, 'Lime': 34, 'Dark Red': 59, 'Dark Blue': 63, 'Dark Tan': 69, 'Dark Bluish Gray': 85,
-  'Light Bluish Gray': 86, 'Reddish Brown': 88, 'Flat Silver': 95, 'Pearl Gold': 115, 'Medium Azure': 156,
+  'Light Bluish Gray': 86, 'Reddish Brown': 88, 'Flat Silver': 95, 'Pearl Gold': 115, 'Dark Azure': 153, 'Medium Azure': 156,
 };
 const partRef = (p) => p.ref ?? BL_PART[`${p.type}|${p.size}`] ?? null;
 function refLink(p) {
@@ -69,7 +78,7 @@ function refLink(p) {
   if (!r) return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/search.page?q=${encodeURIComponent(`${p.type} ${p.size}`)}" title="${T('Unknown reference: search on BrickLink', 'Référence inconnue : chercher sur BrickLink')}">${T('ref.', 'réf.')} ? 🔎</a>`;
   return `<a class="ref" target="_blank" rel="noopener" href="https://www.bricklink.com/v2/catalog/catalogitem.page?P=${encodeURIComponent(r)}${c ? `#T=S&C=${c}` : ''}" title="${T('View and buy on BrickLink', 'Voir et acheter sur BrickLink')}">${T('ref.', 'réf.')} ${esc(r)}</a>`;
 }
-const FLAT = new Set(['Tile', 'Round Tile', 'Axle', 'Bar']);
+const FLAT = new Set(['Tile', 'Round Tile', 'Quarter Round Tile', 'Tile with Cutouts', 'Macaroni Tile', 'Axle', 'Bar']);
 const colorName = (c) => (LANG === 'fr' ? COLORS[c]?.[0] ?? c : c);
 const colorHex = (c) => COLORS[c]?.[1] ?? '#777';
 const typeName = (t) => (LANG === 'fr' ? TYPES[t] ?? t : TYPES_EN[t] ?? t);

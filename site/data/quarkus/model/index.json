@@ -1,0 +1,79 @@
+{
+ "title": "Quarkus",
+ "files": [
+  "base.json",
+  "front.json",
+  "stand.json"
+ ],
+ "submodels": {
+  "logo": {
+   "label": "Logo",
+   "view": {
+    "az": -40,
+    "el": 33
+   }
+  }
+ },
+ "views": {
+  "default": {
+   "az": -40,
+   "el": 33
+  },
+  "7": {
+   "az": 40,
+   "el": -33
+  },
+  "19": {
+   "az": 40,
+   "el": -33
+  },
+  "20": {
+   "az": 40,
+   "el": -33
+  },
+  "21": {
+   "az": 40,
+   "el": -33
+  },
+  "22": {
+   "az": 40,
+   "el": -33
+  }
+ },
+ "assembly": {
+  "step": 28,
+  "view": {
+   "az": 20,
+   "el": 15
+  },
+  "place": {
+   "logo": {
+    "pos": [
+     0,
+     2.5,
+     0
+    ],
+    "rot": -90,
+    "rz": 90
+   }
+  }
+ },
+ "notes": {
+  "7": {
+   "en": "Turn the model over and add the blue frame on the back.",
+   "fr": "Retournez le modèle et ajoutez le cadre bleu au dos."
+  },
+  "19": {
+   "en": "Turn the model over again: the stand is built on the back of the bottom edge.",
+   "fr": "Retournez de nouveau le modèle : le socle se monte au dos du bord inférieur."
+  },
+  "23": {
+   "en": "Turn the model face up.",
+   "fr": "Remettez le modèle face visible."
+  },
+  "28": {
+   "en": "Stand the logo up on its base.",
+   "fr": "Posez le logo debout sur son socle."
+  }
+ }
+}

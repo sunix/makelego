@@ -18,7 +18,7 @@ MakeLego is a static PWA: LEGO building instructions in 3D, with the parts list.
 | `site/js/lego3d.js` | Part geometry, model loading, `partInfo()` / `modelId()` (model ids ↔ inventory) |
 | `site/js/viewer3d.js` | Step viewer (`mountViewer`), thumbnails (`partThumb`), single-part viewer (`mountPart`) |
 | `site/sw.js` | Service worker. The app shell is network-first, instruction images are cache-first |
-| `site/data/library.json` | Built-in instruction sets |
+| `site/data/library.json` | Built-in instruction sets (Red Hat Fedora, Quarkus) |
 | `site/data/<id>/set.json` | Pages, steps and parts per step (generated from the model, see below) |
 | `site/data/<id>/model/` | 3D model: `index.json` (files, views, assembly, notes) and one JSON file per sub-assembly |
 | `site/vendor/` | Three.js 0.170 and pdf.js, copied as is. Do not modify |
@@ -50,6 +50,9 @@ python3 tools/check-collisions.py                          # must print "0 paire
 node tools/render.mjs --steps 109-113 --out /tmp/r         # PNG renders of the steps (needs the server on port 8765)
 node tools/build-set.mjs site/data/redhat-fedora --write   # regenerates the parts per step in set.json
 ```
+
+These commands default to the Red Hat set. For another set, pass its folder: `python3 tools/check-collisions.py site/data/quarkus/model`,
+`node tools/render.mjs --model ../data/quarkus/model/ ...`, `node tools/build-set.mjs site/data/quarkus --write`.
 
 - `check-collisions.py` checks each sub-model (`submodel`) in its own coordinate system. It skips `step_plate` parts.
 - `render.mjs` highlights the step's new pieces in yellow, like the booklet. `--scans <folder>` adds a side-by-side comparison with the booklet photos. The script has hard-coded paths to `playwright-core` and Chrome (`/opt/google/chrome/chrome`): adjust them for your machine if needed.

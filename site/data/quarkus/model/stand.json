@@ -1,0 +1,160 @@
+{
+ "submodel": "logo",
+ "parts": [
+  {
+   "step": 19,
+   "part": "plate 1x8",
+   "color": "Black",
+   "pos": [
+    -1,
+    0,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 20,
+   "part": "plate 4x8",
+   "color": "White",
+   "pos": [
+    -1,
+    -1,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 21,
+   "part": "plate 1x8",
+   "color": "Black",
+   "pos": [
+    -1,
+    -2,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 22,
+   "part": "plate 1x6",
+   "color": "Black",
+   "pos": [
+    -1,
+    -3,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 23,
+   "part": "plate 1x1",
+   "color": "Black",
+   "pos": [
+    -1,
+    1,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 23,
+   "part": "plate 1x1",
+   "color": "Black",
+   "pos": [
+    -1,
+    1,
+    9
+   ],
+   "rot": 0
+  },
+  {
+   "step": 24,
+   "part": "bracket 1x2",
+   "color": "Black",
+   "pos": [
+    -1,
+    2,
+    1.6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 24,
+   "part": "bracket 1x2",
+   "color": "Black",
+   "pos": [
+    -1,
+    2,
+    9
+   ],
+   "rot": 180
+  },
+  {
+   "step": 24,
+   "part": "bracket 1x2",
+   "color": "Black",
+   "pos": [
+    -1,
+    -3,
+    1.6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 24,
+   "part": "bracket 1x2",
+   "color": "Black",
+   "pos": [
+    -1,
+    -3,
+    9
+   ],
+   "rot": 180
+  },
+  {
+   "step": 25,
+   "part": "brick 1x8",
+   "color": "Black",
+   "pos": [
+    -1,
+    3,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 26,
+   "part": "tile 1x8",
+   "color": "Black",
+   "pos": [
+    -1,
+    6,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 27,
+   "part": "curved_brick 1x4",
+   "color": "Black",
+   "pos": [
+    -1,
+    -3,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 27,
+   "part": "curved_brick 1x4",
+   "color": "Black",
+   "pos": [
+    -1,
+    -3,
+    10.4
+   ],
+   "rot": 0,
+   "flip": true
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Service worker MakeLego
 // - coquille de l'app : réseau d'abord (mise à jour), repli sur le cache hors-ligne
 // - images des notices (data/**.jpg) : cache d'abord, ajoutées au fil de la lecture
-const SHELL = 'ml-shell-v12';
+const SHELL = 'ml-shell-v13';
 const DATA = 'ml-data-v1';
 const SHELL_FILES = [
   './', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest',
@@ -13,6 +13,8 @@ const SHELL_FILES = [
   'data/redhat-fedora/model/index.json', 'data/redhat-fedora/model/stand.json', 'data/redhat-fedora/model/brimA.json',
   'data/redhat-fedora/model/brimB.json', 'data/redhat-fedora/model/hub1.json', 'data/redhat-fedora/model/hub.json', 'data/redhat-fedora/model/crown.json',
   'data/redhat-fedora/model/final.json', 'data/redhat-fedora/cover.png',
+  'data/quarkus/set.json', 'data/quarkus/model/index.json', 'data/quarkus/model/base.json',
+  'data/quarkus/model/front.json', 'data/quarkus/model/stand.json', 'data/quarkus/cover.png',
 ];
 
 self.addEventListener('install', (e) => {

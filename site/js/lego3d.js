@@ -18,6 +18,7 @@ export const COLORS = {
   'Dark Tan': '#958a73', 'Reddish Brown': '#582a12', 'Orange': '#fe8a18', 'Lime': '#bbe90b',
   'Dark Red': '#720e0f', 'Dark Blue': '#0a3463', 'Medium Azure': '#36aebf', 'Trans-Clear': '#eef6ff',
   'Trans-Black': '#635f52', 'Trans-Red': '#c91a09', 'Pearl Gold': '#aa7f2e', 'Flat Silver': '#898788',
+  'Dark Azure': '#078bc9',
 };
 const TRANS = new Set(['Trans-Clear', 'Trans-Black', 'Trans-Red']);
 
@@ -28,9 +29,14 @@ export function partInfo(id) {
     brick: 'Brick', plate: 'Plate', tile: 'Tile', round_brick: 'Round Brick', round_plate: 'Round Plate',
     round_plate_hole: 'Round Plate with hole', round_tile: 'Round Tile', corner_brick: 'Corner Brick',
     corner_plate: 'Corner Plate', inv_slope: 'Inverted Slope', step_plate: 'Stepped Plate', slope: 'Slope', jumper: 'Jumper Plate', axle: 'Axle',
+    wedge: 'Wedge Plate', wedge_l: 'Wedge Plate Left', wedge_r: 'Wedge Plate Right', quarter_tile: 'Quarter Round Tile',
+    tile_cut: 'Tile with Cutouts', round_corner: 'Round Corner Plate', round_corner_ring: 'Round Corner Plate with Cutout',
+    macaroni_tile: 'Macaroni Tile', bracket: 'Bracket', curved_brick: 'Curved Brick',
   }[kind] ?? kind;
   let s = size;
   if (kind === 'axle') s = size + 'L';
+  if (kind === 'bracket') s = '1x1-' + size;
+  if ((kind === 'wedge_l' || kind === 'wedge_r') && size === '2x4') s = '4x2'; // biseau pointu 65426/65429
   if (kind === 'inv_slope' || kind === 'slope') { const [a, b] = size.split('x'); s = `${b}x${a}`; } // nomenclature LEGO : 2x1
   return { type: t, size: s };
 }
@@ -38,12 +44,17 @@ export function partInfo(id) {
 // Inverse de partInfo : type/dimensions d'inventaire → identifiant de pièce du modèle (null si forme inconnue)
 const KIND_OF = { 'Brick': 'brick', 'Plate': 'plate', 'Tile': 'tile', 'Round Brick': 'round_brick', 'Round Plate': 'round_plate',
   'Round Plate with hole': 'round_plate_hole', 'Round Tile': 'round_tile', 'Corner Brick': 'corner_brick', 'Corner Plate': 'corner_plate',
-  'Inverted Slope': 'inv_slope', 'Stepped Plate': 'step_plate', 'Slope': 'slope', 'Jumper Plate': 'jumper', 'Axle': 'axle' };
+  'Inverted Slope': 'inv_slope', 'Stepped Plate': 'step_plate', 'Slope': 'slope', 'Jumper Plate': 'jumper', 'Axle': 'axle',
+  'Wedge Plate': 'wedge', 'Wedge Plate Left': 'wedge_l', 'Wedge Plate Right': 'wedge_r', 'Quarter Round Tile': 'quarter_tile',
+  'Tile with Cutouts': 'tile_cut', 'Round Corner Plate': 'round_corner', 'Round Corner Plate with Cutout': 'round_corner_ring',
+  'Macaroni Tile': 'macaroni_tile', 'Bracket': 'bracket', 'Curved Brick': 'curved_brick' };
 export function modelId(type, size = '') {
   const kind = KIND_OF[type];
   if (!kind) return null;
   let s = size;
   if (kind === 'axle') s = size.replace(/L$/, '');
+  if (kind === 'bracket') s = size.replace(/^1x1-/, '');
+  if ((kind === 'wedge_l' || kind === 'wedge_r') && size === '4x2') s = '2x4';
   if (kind === 'inv_slope' || kind === 'slope') { const [a, b] = size.split('x'); s = `${b}x${a}`; }
   return `${kind} ${s}`;
 }
@@ -55,6 +66,35 @@ function gridStuds(a, b, skip = () => false) {
   for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) if (!skip(i, j)) s.push([i + 0.5, j + 0.5]);
   return s;
 }
+// Arc de cercle (centre cx,cz, rayon r) de l'angle a0 à a1 (degrés, 0 = +x, 90 = +z), en n segments
+function arc(cx, cz, r, a0, a1, n = 16) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const a = ((a0 + (a1 - a0) * i / n) * Math.PI) / 180; pts.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+  return pts;
+}
+// Polygones de vue de dessus des pièces spéciales (repère local, rot 0), partagés avec tools/check-collisions.py
+const POLYS = {
+  // biseau 2x4 (51739) : bord plein en x=0, bord court en x=2 (z 1..3) ; deux, bord plein contre bord plein, forment un hexagone
+  'wedge 2x4': () => [[0, 0], [2, 1], [2, 3], [0, 4]],
+  // biseaux 2x2 (24299 / 24307) : bande de 2 tenons en z 0..1, aile triangulaire en z 1..2
+  'wedge_l 2x2': () => [[0, 0], [2, 0], [2, 1], [0, 2]],
+  'wedge_r 2x2': () => [[0, 0], [2, 0], [2, 2], [0, 1]],
+  // biseaux pointus 4x2 (65429 / 65426) : triangle rectangle, bord plein en x=0 (resp. x=2), pointe en z=0
+  'wedge_l 2x4': () => [[0, 0], [0, 4], [2, 4]],
+  'wedge_r 2x4': () => [[2, 0], [2, 4], [0, 4]],
+  // quart de rond 1x1 (25269) : centre du quart de disque au coin (0,0)
+  'quarter_tile 1x1': () => [[0, 0], ...arc(0, 0, 1, 0, 90)],
+  // plaque lisse 2x2 à deux découpes (3396) : quarts de cercle de rayon 1 aux coins (0,0) et (2,2)
+  'tile_cut 2x2': () => [[2, 0], ...arc(2, 2, 1, 270, 180), [0, 2], ...arc(0, 0, 1, 90, 0)],
+  // plaque d'angle arrondie 3x3 (30357) : coin arrondi en (0,0), centre de l'arc au coin intérieur (3,3)
+  'round_corner 3x3': () => [[3, 3], ...arc(3, 3, 3, 180, 270)],
+  // la même évidée (68568) : anneau entre les rayons 2,42 et 3 autour de (3,3)
+  'round_corner_ring 3x3': () => [...arc(3, 3, 3, 180, 270), ...arc(3, 3, 2.42, 270, 180)],
+  // plaque lisse macaroni 2x2 (27925) : anneau entre les rayons 1 et 2 autour de (2,2)
+  'macaroni_tile 2x2': () => [...arc(2, 2, 2, 180, 270), ...arc(2, 2, 1, 270, 180)],
+};
+export function polyOf(id) { return POLYS[id]?.(); }
+
 // Renvoie { body: [{poly|cyl|profile...}], studs: [[x,z]], h (plaques), w, l (emprise), hole }
 export function shapeOf(id) {
   const [kind, size = '1x1'] = id.split(' ');
@@ -103,6 +143,35 @@ export function shapeOf(id) {
       for (let i = 1; i <= 8; i++) { const t = i / 8; prof.push([1 + t * (1 - g), P * (1 - Math.cos(t * Math.PI / 2))]); }
       prof.push([2 - g, 2 * P], [1, 2 * P], [1, P], [g, P]);
       return { w: a, l: b, h: 2, parts: [{ profile: prof, x0: g, x1: a - g }], studs: [[0.5, 0.5, 1], [0.5, 1.5, 2]] };
+    }
+    case 'wedge': case 'wedge_l': case 'wedge_r': case 'quarter_tile': case 'tile_cut':
+    case 'round_corner': case 'round_corner_ring': case 'macaroni_tile': {
+      const poly = POLYS[id]?.();
+      if (!poly) break;
+      const studs = {
+        'wedge 2x4': [[0.5, 1.5], [0.5, 2.5], [1.5, 1.5], [1.5, 2.5]],
+        'wedge_l 2x2': [[0.5, 0.5], [1.5, 0.5]], 'wedge_r 2x2': [[0.5, 0.5], [1.5, 0.5]],
+        'wedge_l 2x4': [[0.5, 2.5], [0.5, 3.5]], 'wedge_r 2x4': [[1.5, 2.5], [1.5, 3.5]],
+        'round_corner 3x3': gridStuds(3, 3, (i, j) => i === 0 && j === 0),
+        'round_corner_ring 3x3': [12, 33, 57, 78].map((a) => [3 - 2.71 * Math.cos((a * Math.PI) / 180), 3 - 2.71 * Math.sin((a * Math.PI) / 180)]),
+      }[id] ?? [];
+      return { w: a, l: b, h: 1, parts: [{ poly, y0: 0, y1: 1 }], studs };
+    }
+    case 'bracket': {
+      // équerre 73825 (1x1 - 1x2, plaque verticale vers le haut) : plaque verticale en z 0..0.4 (tenons vers -z),
+      // base 1x1 en z 0.4..1.4 au pied de la plaque verticale. Emprise 1 x 1.4, hauteur 5 plaques.
+      return {
+        w: 1, l: 1.4, h: 5,
+        parts: [{ poly: rect(g, g, 1 - g, 0.4), y0: 0, y1: 5 }, { poly: rect(g, 0.4, 1 - g, 1.4 - g), y0: 0, y1: 1 }],
+        studs: [[0.5, 0.9, 1]],
+        sideStuds: [[0.5, 1.25, 0], [0.5, 3.75, 0]],   // [x, y (plaques), z] : tenons horizontaux vers -z
+      };
+    }
+    case 'curved_brick': {
+      // brique 1x4x1⅓ à dessus courbe (6191), posée sur le côté : longueur verticale (10 plaques),
+      // section dans le plan x-z (1 x 1.6), quart d'ellipse centré en (x 0, z 1.6)
+      const pts = []; for (let i = 0; i <= 16; i++) { const t = (i / 16) * Math.PI / 2; pts.push([Math.sin(t), 1.6 - 1.6 * Math.cos(t)]); }
+      return { w: 1, l: 1.6, h: 10, parts: [{ poly: [[0, 1.6], ...pts], y0: 0, y1: 10 }], studs: [] };
     }
     default:
       console.warn('Pièce inconnue', id);
@@ -157,6 +226,10 @@ function studGeometries(sh) {
     const t = hs != null ? hs * PLATE : top;
     const g = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, 20); g.translate(x, t + STUD_H / 2 - 0.005, z); out.push(g);
   }
+  for (const [x, y, z] of sh.sideStuds || []) {
+    const g = new THREE.CylinderGeometry(STUD_R, STUD_R, STUD_H, 20); g.rotateX(Math.PI / 2);
+    g.translate(x, y * PLATE, z - STUD_H / 2 + 0.005); out.push(g);
+  }
   if (sh.bigStud) {
     const [x, z, r] = sh.bigStud;
     const s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2, false);
@@ -209,8 +282,13 @@ function edgeMaterial(color, highlight) {
 export function partObject(p, { highlight = false } = {}) {
   const { mesh, edges, shape } = partGeometry(p.part);
   const inner = new THREE.Group();
-  inner.add(new THREE.Mesh(mesh, material(p.color)));
-  inner.add(new THREE.LineSegments(edges, edgeMaterial(p.color, highlight)));
+  let body = inner;
+  if (p.flip) {
+    // retournement (demi-tour autour de l'axe x) : la pièce garde son emprise, son sens en z est inversé
+    body = new THREE.Group(); body.rotation.x = Math.PI; body.position.set(0, shape.h * PLATE, shape.l); inner.add(body);
+  }
+  body.add(new THREE.Mesh(mesh, material(p.color)));
+  body.add(new THREE.LineSegments(edges, edgeMaterial(p.color, highlight)));
   const rot = ((p.rot ?? 0) % 360 + 360) % 360;
   inner.rotation.y = -rot * Math.PI / 180;
   // après rotation, ramener le coin minimal de l'emprise en (0,0)
@@ -299,6 +377,8 @@ export function stepGroup(model, step, { highlight = true } = {}) {
         g.position.set(place.pos[0] + off[0], (place.pos[1] + off[1]) * PLATE, place.pos[2] + off[2]);
         g.rotation.y = -(place.rot ?? 0) * Math.PI / 180;
         if (place.flip) g.rotation.x = Math.PI;
+        // rz : bascule autour de l'axe z (appliquée avant la rotation rot), ex. rz 90 met l'axe x du sous-modèle à la verticale
+        if (place.rz) { g.rotation.order = 'YZX'; g.rotation.z = place.rz * Math.PI / 180; }
       }
       root.add(g);
     }

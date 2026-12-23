@@ -1,0 +1,379 @@
+{
+ "submodel": "logo",
+ "parts": [
+  {
+   "step": 1,
+   "part": "plate 8x8",
+   "color": "White",
+   "pos": [
+    2,
+    0,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 1,
+   "part": "plate 2x4",
+   "color": "White",
+   "pos": [
+    5,
+    1,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Dark Azure",
+   "pos": [
+    5,
+    1,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Red",
+   "pos": [
+    5,
+    1,
+    8
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Red",
+   "pos": [
+    7,
+    1,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Dark Azure",
+   "pos": [
+    7,
+    1,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Dark Azure",
+   "pos": [
+    3,
+    1,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "step": 2,
+   "part": "tile 2x2",
+   "color": "Red",
+   "pos": [
+    3,
+    1,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 2x4",
+   "color": "Dark Azure",
+   "pos": [
+    3,
+    1,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 2x4",
+   "color": "Dark Azure",
+   "pos": [
+    7,
+    1,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 2x4",
+   "color": "Dark Azure",
+   "pos": [
+    3,
+    1,
+    8
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 2x4",
+   "color": "Dark Azure",
+   "pos": [
+    7,
+    1,
+    8
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 1x8",
+   "color": "White",
+   "pos": [
+    1,
+    0,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 3,
+   "part": "plate 1x8",
+   "color": "White",
+   "pos": [
+    10,
+    0,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "step": 4,
+   "part": "plate 2x3",
+   "color": "Dark Azure",
+   "pos": [
+    9,
+    1,
+    3
+   ],
+   "rot": 90
+  },
+  {
+   "step": 4,
+   "part": "plate 2x3",
+   "color": "Dark Azure",
+   "pos": [
+    9,
+    1,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "step": 4,
+   "part": "plate 2x3",
+   "color": "Dark Azure",
+   "pos": [
+    9,
+    1,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "step": 4,
+   "part": "plate 4x6",
+   "color": "White",
+   "pos": [
+    -1,
+    1,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 5,
+   "part": "plate 1x8",
+   "color": "White",
+   "pos": [
+    2,
+    0,
+    1
+   ],
+   "rot": 90
+  },
+  {
+   "step": 5,
+   "part": "plate 1x8",
+   "color": "White",
+   "pos": [
+    2,
+    0,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "step": 6,
+   "part": "plate 2x2",
+   "color": "Dark Azure",
+   "pos": [
+    5,
+    1,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 6,
+   "part": "plate 2x2",
+   "color": "Dark Azure",
+   "pos": [
+    5,
+    1,
+    10
+   ],
+   "rot": 0
+  },
+  {
+   "step": 6,
+   "part": "round_corner 3x3",
+   "color": "White",
+   "pos": [
+    9,
+    1,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "step": 6,
+   "part": "round_corner 3x3",
+   "color": "White",
+   "pos": [
+    9,
+    1,
+    9
+   ],
+   "rot": 180
+  },
+  {
+   "step": 6,
+   "part": "round_corner 3x3",
+   "color": "White",
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 6,
+   "part": "round_corner 3x3",
+   "color": "White",
+   "pos": [
+    0,
+    1,
+    9
+   ],
+   "rot": 270
+  },
+  {
+   "step": 7,
+   "part": "plate 1x6",
+   "color": "Dark Azure",
+   "pos": [
+    0,
+    0,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 7,
+   "part": "plate 1x6",
+   "color": "Dark Azure",
+   "pos": [
+    11,
+    0,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "step": 7,
+   "part": "plate 1x6",
+   "color": "Dark Azure",
+   "pos": [
+    3,
+    0,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "step": 7,
+   "part": "plate 1x6",
+   "color": "Dark Azure",
+   "pos": [
+    3,
+    0,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "step": 7,
+   "part": "round_corner_ring 3x3",
+   "color": "Dark Azure",
+   "pos": [
+    9,
+    0,
+    0
+   ],
+   "rot": 90
+  },
+  {
+   "step": 7,
+   "part": "round_corner_ring 3x3",
+   "color": "Dark Azure",
+   "pos": [
+    9,
+    0,
+    9
+   ],
+   "rot": 180
+  },
+  {
+   "step": 7,
+   "part": "round_corner_ring 3x3",
+   "color": "Dark Azure",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": 0
+  },
+  {
+   "step": 7,
+   "part": "round_corner_ring 3x3",
+   "color": "Dark Azure",
+   "pos": [
+    0,
+    0,
+    9
+   ],
+   "rot": 270
+  }
+ ]
+}

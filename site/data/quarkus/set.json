@@ -1,0 +1,450 @@
+{
+ "id": "quarkus",
+ "title": "Quarkus",
+ "subtitle": "Supersonic Subatomic Java",
+ "info": {
+  "pieces": 102,
+  "steps": 28,
+  "size": "10 × 3 × 11 cm",
+  "time": "20 min"
+ },
+ "pages": [
+  {
+   "img": "data/quarkus/pages/p001.jpg",
+   "thumb": "data/quarkus/thumbs/p001.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/quarkus/pages/p002.jpg",
+   "thumb": "data/quarkus/thumbs/p002.jpg",
+   "steps": [
+    1,
+    2
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p003.jpg",
+   "thumb": "data/quarkus/thumbs/p003.jpg",
+   "steps": [
+    3,
+    4
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p004.jpg",
+   "thumb": "data/quarkus/thumbs/p004.jpg",
+   "steps": [
+    5,
+    6
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p005.jpg",
+   "thumb": "data/quarkus/thumbs/p005.jpg",
+   "steps": [
+    7,
+    8
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p006.jpg",
+   "thumb": "data/quarkus/thumbs/p006.jpg",
+   "steps": [
+    9,
+    10
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p007.jpg",
+   "thumb": "data/quarkus/thumbs/p007.jpg",
+   "steps": [
+    11,
+    12
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p008.jpg",
+   "thumb": "data/quarkus/thumbs/p008.jpg",
+   "steps": [
+    13,
+    14
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p009.jpg",
+   "thumb": "data/quarkus/thumbs/p009.jpg",
+   "steps": [
+    15,
+    16
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p010.jpg",
+   "thumb": "data/quarkus/thumbs/p010.jpg",
+   "steps": [
+    17,
+    18
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p011.jpg",
+   "thumb": "data/quarkus/thumbs/p011.jpg",
+   "steps": [
+    19,
+    20
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p012.jpg",
+   "thumb": "data/quarkus/thumbs/p012.jpg",
+   "steps": [
+    21,
+    22
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p013.jpg",
+   "thumb": "data/quarkus/thumbs/p013.jpg",
+   "steps": [
+    23,
+    24
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p014.jpg",
+   "thumb": "data/quarkus/thumbs/p014.jpg",
+   "steps": [
+    25,
+    26
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p015.jpg",
+   "thumb": "data/quarkus/thumbs/p015.jpg",
+   "steps": [
+    27,
+    28
+   ]
+  },
+  {
+   "img": "data/quarkus/pages/p016.jpg",
+   "thumb": "data/quarkus/thumbs/p016.jpg",
+   "steps": []
+  },
+  {
+   "img": "data/quarkus/pages/p017.jpg",
+   "thumb": "data/quarkus/thumbs/p017.jpg",
+   "steps": []
+  }
+ ],
+ "steps": {
+  "1": [
+   {
+    "type": "Plate",
+    "size": "8x8",
+    "color": "White",
+    "qty": 1
+   },
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "White",
+    "qty": 1
+   }
+  ],
+  "2": [
+   {
+    "type": "Tile",
+    "size": "2x2",
+    "color": "Dark Azure",
+    "qty": 3
+   },
+   {
+    "type": "Tile",
+    "size": "2x2",
+    "color": "Red",
+    "qty": 3
+   }
+  ],
+  "3": [
+   {
+    "type": "Plate",
+    "size": "2x4",
+    "color": "Dark Azure",
+    "qty": 4
+   },
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "White",
+    "qty": 2
+   }
+  ],
+  "4": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "Dark Azure",
+    "qty": 3
+   },
+   {
+    "type": "Plate",
+    "size": "4x6",
+    "color": "White",
+    "qty": 1
+   }
+  ],
+  "5": [
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "White",
+    "qty": 2
+   }
+  ],
+  "6": [
+   {
+    "type": "Plate",
+    "size": "2x2",
+    "color": "Dark Azure",
+    "qty": 2
+   },
+   {
+    "type": "Round Corner Plate",
+    "size": "3x3",
+    "color": "White",
+    "qty": 4
+   }
+  ],
+  "7": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Dark Azure",
+    "qty": 4
+   },
+   {
+    "type": "Round Corner Plate with Cutout",
+    "size": "3x3",
+    "color": "Dark Azure",
+    "qty": 4
+   }
+  ],
+  "8": [
+   {
+    "type": "Wedge Plate",
+    "size": "2x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "9": [
+   {
+    "type": "Wedge Plate Right",
+    "size": "2x2",
+    "color": "White",
+    "qty": 4
+   },
+   {
+    "type": "Wedge Plate Left",
+    "size": "2x2",
+    "color": "White",
+    "qty": 4
+   }
+  ],
+  "10": [
+   {
+    "type": "Tile with Cutouts",
+    "size": "2x2",
+    "color": "White",
+    "qty": 4
+   },
+   {
+    "type": "Quarter Round Tile",
+    "size": "1x1",
+    "color": "White",
+    "qty": 4
+   }
+  ],
+  "11": [
+   {
+    "type": "Round Plate",
+    "size": "2x2",
+    "color": "White",
+    "qty": 4
+   }
+  ],
+  "12": [
+   {
+    "type": "Plate",
+    "size": "2x3",
+    "color": "White",
+    "qty": 2
+   },
+   {
+    "type": "Plate",
+    "size": "1x2",
+    "color": "White",
+    "qty": 1
+   },
+   {
+    "type": "Tile",
+    "size": "2x2",
+    "color": "White",
+    "qty": 1
+   }
+  ],
+  "13": [
+   {
+    "type": "Plate",
+    "size": "2x6",
+    "color": "Dark Azure",
+    "qty": 3
+   }
+  ],
+  "14": [
+   {
+    "type": "Round Corner Plate with Cutout",
+    "size": "3x3",
+    "color": "Dark Azure",
+    "qty": 4
+   }
+  ],
+  "15": [
+   {
+    "type": "Wedge Plate",
+    "size": "2x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "16": [
+   {
+    "type": "Tile",
+    "size": "1x2",
+    "color": "Dark Azure",
+    "qty": 1
+   },
+   {
+    "type": "Wedge Plate Right",
+    "size": "2x2",
+    "color": "Dark Azure",
+    "qty": 1
+   },
+   {
+    "type": "Wedge Plate Left",
+    "size": "2x2",
+    "color": "Dark Azure",
+    "qty": 1
+   },
+   {
+    "type": "Wedge Plate Right",
+    "size": "4x2",
+    "color": "Dark Azure",
+    "qty": 1
+   },
+   {
+    "type": "Wedge Plate Left",
+    "size": "4x2",
+    "color": "Dark Azure",
+    "qty": 1
+   }
+  ],
+  "17": [
+   {
+    "type": "Tile",
+    "size": "2x4",
+    "color": "Dark Azure",
+    "qty": 6
+   }
+  ],
+  "18": [
+   {
+    "type": "Quarter Round Tile",
+    "size": "1x1",
+    "color": "Dark Azure",
+    "qty": 4
+   },
+   {
+    "type": "Macaroni Tile",
+    "size": "2x2",
+    "color": "Dark Azure",
+    "qty": 4
+   }
+  ],
+  "19": [
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "20": [
+   {
+    "type": "Plate",
+    "size": "4x8",
+    "color": "White",
+    "qty": 1
+   }
+  ],
+  "21": [
+   {
+    "type": "Plate",
+    "size": "1x8",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "22": [
+   {
+    "type": "Plate",
+    "size": "1x6",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "23": [
+   {
+    "type": "Plate",
+    "size": "1x1",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "24": [
+   {
+    "type": "Bracket",
+    "size": "1x1-1x2",
+    "color": "Black",
+    "qty": 4
+   }
+  ],
+  "25": [
+   {
+    "type": "Brick",
+    "size": "1x8",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "26": [
+   {
+    "type": "Tile",
+    "size": "1x8",
+    "color": "Black",
+    "qty": 1
+   }
+  ],
+  "27": [
+   {
+    "type": "Curved Brick",
+    "size": "1x4",
+    "color": "Black",
+    "qty": 2
+   }
+  ],
+  "28": []
+ },
+ "model": "data/quarkus/model/"
+}
